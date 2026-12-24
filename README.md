@@ -13,7 +13,10 @@ By capping the hotter/coupled GPU slightly lower and tuning the cooler/primary G
 
 ---
 
-## Baseline Study: Clara (`2× RTX 3090`, PCIe 4.0 ×16)
+## Baseline Study: Clara (`2× RTX 3090`, PCIe 4.0 ×16, Antec C8)
+
+Chassis & Airflow:
+- **Case:** **Antec C8** adapted for the `ASRockRack ROME2D16-2T` (`EPYC 7402`) motherboard; **GPU 0** (bottom slot) draws fresh outside air directly through the bottom dust filter, while **GPU 1** (upper slot) sits above it with dual rear exhaust fans.
 
 Tested on `SC117` (`41.4k–48.3k` prefill + `512` decode tokens, 1 Hz telemetry):
 

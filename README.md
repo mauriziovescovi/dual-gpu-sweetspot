@@ -1,5 +1,13 @@
 # Dual-GPU Asymmetric Power Limit & Acoustic-Thermal Sweet Spot
 
+![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
+![Python](https://img.shields.io/badge/Python-3.10%2B%20(stdlib%20only)-3776AB.svg)
+![GPUs](https://img.shields.io/badge/Tested-RTX%203090%20%7C%20RTX%205070%20Ti%20%7C%20RTX%203060-76B900.svg)
+
+<p align="center">
+  <img src="assets/hero_dual_gpu.svg" alt="100% Stock TDP (Hot & Loud) vs 83-88% TDP Sweet Spot (Cool, Quiet & Full Speed)" width="100%">
+</p>
+
 A zero-dependency Python (`stdlib` + `nvidia-smi`) benchmarking and telemetry tool to find the **acoustic-thermal sweet spot** of stacked multi-GPU LLM inference rigs using **asymmetric power limits**.
 
 ## Why Asymmetric Power Limits?
@@ -106,6 +114,10 @@ Hardware:
 ---
 
 ## Normalized Cross-Architecture Insights (`Rig A` vs `Rig B` vs `Rig C`)
+
+<p align="center">
+  <img src="assets/scaling_curves.svg" alt="Normalized Prefill Scaling vs Power Cap (% Stock TDP)" width="100%">
+</p>
 1. **Universal `~83–88% TDP` Sweet Spot:**
    - **Rig A — Clara (`2× 3090`):** `320W/300W` (`86.5% / 85.7% TDP`) retains **`96.2%`** of stock prefill while saving `100 W` and staying below the `66 °C` VBIOS acoustic knee.
    - **Rig B — Emma (`2× 5070 Ti`):** `250W/250W` (`83.3% TDP`) retains **`96.5%`** of stock prefill (`19,135` vs `19,820 tok/s`) with zero decode loss (`254.5 ± 4.4` vs `250.9 ± 2.6 tok/s`) and `-100 W` cap.

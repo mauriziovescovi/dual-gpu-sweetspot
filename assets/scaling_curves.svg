@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 390" width="880" height="390" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="880" height="390" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+
+  <!-- Title -->
+  <text x="40" y="38" fill="#f0f6fc" font-size="18" font-weight="700">Normalized Prefill Scaling vs Power Cap (% Stock TDP)</text>
+  <text x="40" y="58" fill="#8b949e" font-size="12.5">Logarithmic saturation across Ampere (RTX 3090 / 3060) and Blackwell (RTX 5070 Ti) — Decode remains invariant</text>
+
+  <!-- Sweet Spot Band (82% to 89% TDP) -->
+  <!-- Plot area: x=[85..820] for %TDP=[70..115], y=[85..320] for %Prefill=[90..102] -->
+  <!-- x(p) = 85 + (p - 70) / 45 * 735 -->
+  <!-- y(v) = 320 - (v - 90) / 12 * 235 -->
+  <!-- 82% -> 85 + 12/45*735 = 281.0 ; 89% -> 85 + 19/45*735 = 395.3 -->
+  <rect x="281" y="85" width="114.3" height="235" fill="#1f6feb" fill-opacity="0.14" stroke="#388bfd" stroke-width="1" stroke-dasharray="4,4"/>
+  <text x="338" y="102" fill="#58a6ff" font-size="11.5" font-weight="700" text-anchor="middle">SWEET SPOT</text>
+  <text x="338" y="116" fill="#79c0ff" font-size="10.5" text-anchor="middle">83–88% TDP</text>
+
+  <!-- Horizontal Gridlines (90, 92, 94, 96, 98, 100, 102%) -->
+  <g stroke="#21262d" stroke-width="1">
+    <line x1="85" y1="320" x2="820" y2="320"/>
+    <line x1="85" y1="280.8" x2="820" y2="280.8"/>
+    <line x1="85" y1="241.7" x2="820" y2="241.7"/>
+    <line x1="85" y1="202.5" x2="820" y2="202.5"/>
+    <line x1="85" y1="163.3" x2="820" y2="163.3"/>
+    <line x1="85" y1="124.2" x2="820" y2="124.2" stroke="#30363d" stroke-dasharray="3,3"/>
+    <line x1="85" y1="85" x2="820" y2="85"/>
+  </g>
+
+  <!-- Y Axis Labels -->
+  <g fill="#8b949e" font-size="11" text-anchor="end">
+    <text x="76" y="324">90%</text>
+    <text x="76" y="285">92%</text>
+    <text x="76" y="246">94%</text>
+    <text x="76" y="206">96%</text>
+    <text x="76" y="167">98%</text>
+    <text x="76" y="128" fill="#c9d1d9" font-weight="600">100%</text>
+    <text x="76" y="89">102%</text>
+  </g>
+
+  <!-- X Axis Labels (70, 80, 90, 100, 110%) -->
+  <g fill="#8b949e" font-size="11" text-anchor="middle">
+    <text x="85" y="340">70%</text>
+    <text x="248.3" y="340">80%</text>
+    <text x="411.7" y="340">90%</text>
+    <text x="575.0" y="340" fill="#c9d1d9" font-weight="600">100% (Stock)</text>
+    <text x="738.3" y="340">110%</text>
+  </g>
+  <text x="452" y="362" fill="#8b949e" font-size="12" text-anchor="middle">GPU Power Limit (% of Stock TDP)</text>
+  <text x="24" y="202" fill="#8b949e" font-size="12" text-anchor="middle" transform="rotate(-90 24 202)">Prefill Throughput (% of Stock)</text>
+
+  <!-- Rig A: Clara (2x RTX 3090, %TDP = 75.7, 81.1, 86.5, 100.0 -> %Prefill = 90.9, 93.6, 96.2, 100.0) -->
+  <!-- x: 178.1, 266.3, 354.5, 575.0 | y: 302.4, 249.5, 198.6, 124.2 -->
+  <polyline fill="none" stroke="#f78166" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"
+            points="178.1,302.4 266.3,249.5 354.5,198.6 575.0,124.2"/>
+  <g fill="#f78166" stroke="#0d1117" stroke-width="1.5">
+    <circle cx="178.1" cy="302.4" r="5"/>
+    <circle cx="266.3" cy="249.5" r="5"/>
+    <circle cx="354.5" cy="198.6" r="6.5" stroke="#ffffff" stroke-width="2"/>
+    <circle cx="575.0" cy="124.2" r="5"/>
+  </g>
+
+  <!-- Rig B: Emma (2x RTX 5070 Ti, %TDP = 83.3, 91.7, 100.0, 110.0 -> %Prefill = 97.3, 98.4, 100.0, 99.7) -->
+  <!-- x: 302.2, 439.4, 575.0, 738.3 | y: 177.0, 155.5, 124.2, 130.1 -->
+  <polyline fill="none" stroke="#39d353" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"
+            points="302.2,177.0 439.4,155.5 575.0,124.2 738.3,130.1"/>
+  <g fill="#39d353" stroke="#0d1117" stroke-width="1.5">
+    <circle cx="302.2" cy="177.0" r="6.5" stroke="#ffffff" stroke-width="2"/>
+    <circle cx="439.4" cy="155.5" r="5"/>
+    <circle cx="575.0" cy="124.2" r="5"/>
+    <circle cx="738.3" cy="130.1" r="5"/>
+  </g>
+
+  <!-- Rig C: Maia (2x RTX 3060, %TDP = 70.6, 79.4, 88.2, 100.0, 111.8 -> %Prefill = 92.5, 96.6, 98.4, 100.0, 99.4) -->
+  <!-- x: 94.8, 238.5, 382.2, 575.0, 767.7 | y: 271.0, 190.8, 155.5, 124.2, 135.9 -->
+  <polyline fill="none" stroke="#a371f7" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"
+            points="94.8,271.0 238.5,190.8 382.2,155.5 575.0,124.2 767.7,135.9"/>
+  <g fill="#a371f7" stroke="#0d1117" stroke-width="1.5">
+    <circle cx="94.8" cy="271.0" r="5"/>
+    <circle cx="238.5" cy="190.8" r="5"/>
+    <circle cx="382.2" cy="155.5" r="6.5" stroke="#ffffff" stroke-width="2"/>
+    <circle cx="575.0" cy="124.2" r="5"/>
+    <circle cx="767.7" cy="135.9" r="5"/>
+  </g>
+
+  <!-- Legend -->
+  <rect x="495" y="210" width="305" height="92" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <circle cx="515" cy="233" r="5" fill="#f78166"/>
+  <text x="528" y="237" fill="#c9d1d9" font-size="12" font-weight="600">Rig A — 2× RTX 3090 (Ampere, 320/300W)</text>
+  <circle cx="515" cy="257" r="5" fill="#39d353"/>
+  <text x="528" y="261" fill="#c9d1d9" font-size="12" font-weight="600">Rig B — 2× RTX 5070 Ti (Blackwell, 250/250W)</text>
+  <circle cx="515" cy="281" r="5" fill="#a371f7"/>
+  <text x="528" y="285" fill="#c9d1d9" font-size="12" font-weight="600">Rig C — 2× RTX 3060 (Ampere, 160/140W)</text>
+</svg>

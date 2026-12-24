@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="hotGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3b1219"/>
+      <stop offset="100%" stop-color="#1a0b0e"/>
+    </linearGradient>
+    <linearGradient id="coolGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b2239"/>
+      <stop offset="100%" stop-color="#0d1117"/>
+    </linearGradient>
+    <linearGradient id="gpuHot" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f85149"/>
+      <stop offset="100%" stop-color="#d29922"/>
+    </linearGradient>
+    <linearGradient id="gpuCool" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#388bfd"/>
+      <stop offset="100%" stop-color="#39d353"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Frame -->
+  <rect width="960" height="360" rx="14" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
+
+  <!-- Left Half (Hot / Stock) -->
+  <path d="M14,0 H480 V360 H14 A14,14 0 0 1 0,346 V14 A14,14 0 0 1 14,0 Z" fill="url(#hotGrad)"/>
+  <!-- Right Half (Cool / Sweet Spot) -->
+  <path d="M480,0 H946 A14,14 0 0 1 960,14 V346 A14,14 0 0 1 946,360 H480 V0 Z" fill="url(#coolGrad)"/>
+  <!-- Center Divider -->
+  <line x1="480" y1="18" x2="480" y2="342" stroke="#30363d" stroke-width="2" stroke-dasharray="6,6"/>
+
+  <!-- LEFT HEADER -->
+  <rect x="28" y="22" width="175" height="26" rx="13" fill="#f85149" fill-opacity="0.2" stroke="#f85149" stroke-width="1"/>
+  <text x="115" y="39" fill="#ff7b72" font-size="12" font-weight="700" text-anchor="middle">100% STOCK TDP</text>
+  <text x="28" y="72" fill="#f0f6fc" font-size="22" font-weight="800">Hot, Loud &amp; Choked</text>
+  <text x="28" y="92" fill="#ffa198" font-size="12.5">Crosses VBIOS acoustic knee for +2–3% prefill</text>
+
+  <!-- LEFT GPUs (Top & Bottom) -->
+  <!-- Heat waves rising -->
+  <g stroke="#f85149" stroke-width="2" fill="none" opacity="0.7">
+    <path d="M110,168 Q102,155 110,142 Q118,129 110,116"/>
+    <path d="M180,168 Q172,155 180,142 Q188,129 180,116"/>
+    <path d="M250,168 Q242,155 250,142 Q258,129 250,116"/>
+    <path d="M320,168 Q312,155 320,142 Q328,129 320,116"/>
+  </g>
+  <!-- GPU 1 (Upper, hot) -->
+  <rect x="52" y="168" width="330" height="54" rx="8" fill="#211215" stroke="url(#gpuHot)" stroke-width="2"/>
+  <circle cx="105" cy="195" r="16" fill="#3b1219" stroke="#ff7b72" stroke-width="1.5"/>
+  <circle cx="160" cy="195" r="16" fill="#3b1219" stroke="#ff7b72" stroke-width="1.5"/>
+  <text x="200" y="191" fill="#ffa198" font-size="13" font-weight="700">GPU 1 (Upper / Choked)</text>
+  <text x="200" y="209" fill="#f85149" font-size="12" font-weight="600">66–68 °C · Fan Ramping</text>
+
+  <!-- GPU 0 (Lower, hot) -->
+  <rect x="52" y="236" width="330" height="54" rx="8" fill="#211215" stroke="url(#gpuHot)" stroke-width="2"/>
+  <circle cx="105" cy="263" r="16" fill="#3b1219" stroke="#ff7b72" stroke-width="1.5"/>
+  <circle cx="160" cy="263" r="16" fill="#3b1219" stroke="#ff7b72" stroke-width="1.5"/>
+  <text x="200" y="259" fill="#ffa198" font-size="13" font-weight="700">GPU 0 (100% TDP)</text>
+  <text x="200" y="277" fill="#f85149" font-size="12" font-weight="600">64–66 °C · 74–88% Fan</text>
+
+  <!-- Left Footer Stats -->
+  <text x="28" y="328" fill="#ff7b72" font-size="13" font-weight="700">100% Prefill · 100% Decode · Peak Watts &amp; Noise</text>
+
+  <!-- RIGHT HEADER -->
+  <rect x="508" y="22" width="210" height="26" rx="13" fill="#238636" fill-opacity="0.25" stroke="#39d353" stroke-width="1"/>
+  <text x="613" y="39" fill="#56d364" font-size="12" font-weight="700" text-anchor="middle">83–88% TDP SWEET SPOT</text>
+  <text x="508" y="72" fill="#f0f6fc" font-size="22" font-weight="800">Cool, Quiet &amp; Full Speed</text>
+  <text x="508" y="92" fill="#79c0ff" font-size="12.5">Asymmetric caps lock fans on quiet acoustic floor</text>
+
+  <!-- RIGHT GPUs (Top & Bottom) -->
+  <!-- Cool airflow arrows from bottom -->
+  <g stroke="#58a6ff" stroke-width="2" fill="none" opacity="0.8">
+    <path d="M585,305 L585,292 M580,297 L585,291 L590,297"/>
+    <path d="M645,305 L645,292 M640,297 L645,291 L650,297"/>
+    <path d="M705,305 L705,292 M700,297 L705,291 L710,297"/>
+  </g>
+  <!-- GPU 1 (Upper, cool) -->
+  <rect x="532" y="168" width="330" height="54" rx="8" fill="#0d1d2b" stroke="url(#gpuCool)" stroke-width="2"/>
+  <circle cx="585" cy="195" r="16" fill="#0b2239" stroke="#58a6ff" stroke-width="1.5"/>
+  <circle cx="640" cy="195" r="16" fill="#0b2239" stroke="#58a6ff" stroke-width="1.5"/>
+  <text x="680" y="191" fill="#a5d6ff" font-size="13" font-weight="700">GPU 1 (Capped / Quiet)</text>
+  <text x="680" y="209" fill="#56d364" font-size="12" font-weight="600">51–63 °C · 0–31% / 69% Floor</text>
+
+  <!-- GPU 0 (Lower, cool) -->
+  <rect x="532" y="236" width="330" height="54" rx="8" fill="#0d1d2b" stroke="url(#gpuCool)" stroke-width="2"/>
+  <circle cx="585" cy="263" r="16" fill="#0b2239" stroke="#58a6ff" stroke-width="1.5"/>
+  <circle cx="640" cy="263" r="16" fill="#0b2239" stroke="#58a6ff" stroke-width="1.5"/>
+  <text x="680" y="259" fill="#a5d6ff" font-size="13" font-weight="700">GPU 0 (Sweet Spot)</text>
+  <text x="680" y="277" fill="#56d364" font-size="12" font-weight="600">58–63 °C · -40W to -100W</text>
+
+  <!-- Right Footer Stats -->
+  <text x="508" y="328" fill="#56d364" font-size="13" font-weight="700">96.5–98.6% Prefill · 100%+ Decode · Acoustic Floor</text>
+
+  <!-- Center VS badge -->
+  <circle cx="480" cy="228" r="20" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+  <text x="480" y="233" fill="#f0f6fc" font-size="12" font-weight="800" text-anchor="middle">VS</text>
+</svg>

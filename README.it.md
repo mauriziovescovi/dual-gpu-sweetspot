@@ -172,6 +172,18 @@ python3 -m unittest -v tests/test_gpu_power_sweep.py
 
 ---
 
+## Cercasi Rig della Community (`2× 5080`, `2× 5090`, `4090` e Setup Misti!)
+
+Questo è un laboratorio aperto e sperimentale per **smanettoni multi-GPU**: più i setup sono estremi o strani, meglio è!
+Se hai **2× RTX 5080**, **2× RTX 5090**, **2× RTX 4090**, oppure **rig misti** (es. `5090 + 3090`, `4090 + 3060`, blower + triventola, slot PCIe stretti):
+
+1. Lancia uno sweep con `gpu_power_sweep.py` (solo `stdlib` + `nvidia-smi`, ripristina i limiti originali all'uscita).
+2. Apri una **[Issue "Submit Rig Benchmark"](../../issues/new?template=submit_rig_benchmark.md)** o una PR allegando `results/<tag>_report.json` + `results/<tag>_telemetry_1hz.csv` e due righe su case e ventole.
+
+Ogni test verificato verrà aggiunto alla tabella comparativa e alla formula normalizzata!
+
+---
+
 ## Licenza
 
 [MIT](LICENSE)

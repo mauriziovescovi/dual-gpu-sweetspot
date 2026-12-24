@@ -196,6 +196,18 @@ python3 -m unittest -v tests/test_gpu_power_sweep.py
 
 ---
 
+## Wanted: Community Rigs (`2× 5080`, `2× 5090`, `4090`, & Mixed Setups!)
+
+This is an open, experimental hardware lab — **we want your weirdest and wildest multi-GPU setups!**
+If you run **dual RTX 5080**, **dual RTX 5090**, **dual RTX 4090**, or **mixed-GPU Frankenrigs** (e.g. `5090 + 3090`, `4090 + 3060`, blower + open-air, tight PCIe slots):
+
+1. Run a sweep with `gpu_power_sweep.py` (uses `stdlib` + `nvidia-smi`, restores your power limits on exit).
+2. Open a **[Submit Rig Benchmark](../../issues/new?template=submit_rig_benchmark.md)** issue or a PR with your `results/<tag>_report.json` + `results/<tag>_telemetry_1hz.csv` and a quick note on your case & fan layout.
+
+Every verified submission gets added to the cross-architecture table and normalized formula.
+
+---
+
 ## License
 
 [MIT](LICENSE)

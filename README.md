@@ -12,6 +12,9 @@
 
 A zero-dependency Python (`stdlib` + `nvidia-smi`) benchmarking and telemetry tool to find the **acoustic-thermal sweet spot** of stacked multi-GPU LLM inference rigs using **asymmetric power limits**.
 
+> [!CAUTION]
+> **Use at your own risk!** Modifying GPU power limits via `nvidia-smi`, pushing VBIOS limits, or running sustained thermal/compute sweeps puts real electrical and thermal stress on your hardware. **I am not responsible if you overheat, brick, melt, or blow up your GPUs, PSU, or computer** — everything is provided *"AS IS"* under the [MIT License](LICENSE) with zero warranty. Always monitor temperatures and stay within safe hardware limits.
+
 ## Why Asymmetric Power Limits?
 
 In dual-GPU air-cooled workstations (e.g., `2× RTX 3090` or `2× RTX 3060` in adjacent PCIe slots):

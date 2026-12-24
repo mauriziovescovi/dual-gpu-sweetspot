@@ -12,6 +12,9 @@
 
 Strumento Python senza dipendenze esterne (`stdlib` + `nvidia-smi`) per misurare e trovare lo **sweet spot acustico-termico** di workstation multi-GPU per inferenza LLM tramite **power limit asimmetrici**.
 
+> [!CAUTION]
+> **Usa questo strumento a tuo rischio e pericolo!** Modificare i power limit delle GPU tramite `nvidia-smi`, spingere i limiti VBIOS o eseguire sweep termici prolungati sottopone l'hardware a stress elettrico e termico reale. **Non mi assumo alcuna responsabilità se surriscaldi, fondi o fai saltare in aria le tue GPU, l'alimentatore o il tuo computer** — tutto è fornito *"AS IS"* sotto [Licenza MIT](LICENSE) senza alcuna garanzia. Controlla sempre le temperature e resta entro i limiti sicuri del tuo hardware.
+
 ## Perché i Power Limit Asimmetrici?
 
 Nelle workstation dual-GPU raffreddate ad aria (es. `2× RTX 3090`, `2× RTX 5070 Ti` o `2× RTX 3060` in slot PCIe adiacenti):

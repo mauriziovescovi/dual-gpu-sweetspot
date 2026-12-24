@@ -63,14 +63,35 @@ Hardware:
 | `170W / 150W` | `100% / 88%` | 320 W | 3496.7 | 99.0% | 93.0 | `58.0 °C / 84%` | `66.0 °C / 35%` | `+8.0 °C` |
 | `190W / 150W` | `112% / 88%` | 340 W | 3508.1 | 99.4% | 94.7 | `59.0 °C / 84%` | `66.0 °C / 37%` | `+7.0 °C` |
 
-### Normalized Cross-Architecture Insights (`2× RTX 3090` vs `2× RTX 3060`)
-1. **Universal `~86–88% TDP` Sweet Spot:**
+### Normalized Cross-Architecture Insights (`2× RTX 3090` vs `2× RTX 3060` vs `RTX 5070 Ti`)
+1. **Universal `~83–88% TDP` Sweet Spot:**
    - On **Clara (`2× 3090`)**, `320W/300W` (`86.5% / 85.7% TDP`) retains **`96.2%`** of stock prefill while saving `100 W` and staying below the `66 °C` VBIOS acoustic knee.
-   - On **Maia (`2× 3060`)**, `150W/150W` (`88.2% / 88.2% TDP`) retains **`98.4%`** of stock prefill while saving `40 W` and dropping GPU0 peak temp by `-6.0 °C` (`61 °C → 55 °C`). Pushing GPU0 beyond `100% TDP` (`180–190 W`) yields `< 0.5%` prefill gain.
-2. **Normalized Logarithmic Law on Ampere (`GPU0`):**
-   - Maia (`70.6%–111.8% TDP`): `Prefill(%) = 14.08 * ln(%TDP) + 34.02` (`R² = 0.813`, `max_err = 1.58%`).
-3. **Thermal Coupling (`ΔT = T_GPU1 - T_GPU0`):**
-   - Maia starts at `ΔT_idle = +5.0 °C` (`50 °C` vs `45 °C`) and reaches `ΔT_load = +7.0 °C` to `+13.0 °C` depending on GPU0 cap, while GPU1 stays on its quiet `31.5%–40%` fan curve (zero-RPM up to `50 °C`).
+   - On **Maia (`2× 3060`)**, `160W/140W` (`94.1% / 82.4% TDP`, `300 W` total) retains **`98.6%`** of stock prefill while saving `40 W`, improving decode (`93.8` vs `91.8 tok/s`), and keeping GPU 1 in **Zero-RPM (`0%`, `62 °C`)**.
+   - On **Emma (`1× 5070 Ti` NVFP4)**, `250W` (`83.3% TDP`) retains **`97.3%`** (`17,481 tok/s`) and `275W` (`91.7% TDP`) retains **`98.4%`** (`17,680 tok/s`); pushing beyond `100% TDP` (`330 W`) yields `0%` gain.
+2. **Normalized Logarithmic Law (`Prefill(%) = a · ln(%TDP) + b`):**
+   - **Ampere (`Maia RTX 3060`, `71%–112% TDP`):** `Prefill(%) = 14.08 · ln(%TDP) + 34.02` (`R² = 0.813`, `max_err = 1.58%`).
+   - **Blackwell (`Emma RTX 5070 Ti`, `83%–110% TDP`):** `Prefill(%) = 9.66 · ln(%TDP) + 54.77` (`R² = 0.826`, `max_err = 0.74%`).
+3. **Thermal Coupling (`ΔT`):**
+   - Chassis airflow dictates which card gets the higher cap: on Clara (`Antec C8`, bottom intake), `GPU0` gets `+20 W` (`320W/300W`); on Maia (`Phanteks G500A`, PSU shroud choking `GPU1`), `GPU0` gets `+20 W` (`160W/140W`).
+
+---
+
+## Blackwell Study: Emma (`2× RTX 5070 Ti`, Single-GPU NVFP4 Workload)
+
+Hardware:
+- **GPU 0 (`01:00.0`):** `NVIDIA GeForce RTX 5070 Ti` — **PNY** (`0x143C196E`, VBIOS `98.03.58.00.23`, `PCIe x8`, stock `300 W`, range `[250 W, 330 W]`) — idle at `31–32 °C / 0%` fan.
+- **GPU 1 (`03:00.0`):** `NVIDIA GeForce RTX 5070 Ti` — **PNY** (`0x143D196E`, VBIOS `98.03.58.00.24`, `PCIe x8`, stock `300 W`, range `[250 W, 330 W]`) — fed by **2× 140mm positive-pressure bottom fans at 1 cm distance**.
+
+Tested on `Qwen4-35B-A3B Heretic GPTQ-NVFP4 (v0.7.0)` via Basalt (`96,851` prefill + `2,048` decode tokens, 1 Hz telemetry):
+
+| GPU 1 Power Cap (`% TDP`) | Prefill (`tok/s`) | `% Ref` | Decode (`tok/s`) | GPU1 (`T / Fan`) | GPU0 (`T / Fan`) |
+|---|---:|---:|---:|---:|---:|
+| `250 W` (`83.3%`) | 17,480.6 | 97.3% | 312.2 | `48.0 °C / 30%` | `31.0 °C / 0%` |
+| **`275 W` (`91.7%`, Efficiency)** | **17,680.2** | **98.4%** | **300.8** | **`53.0 °C / 31%`** | **`31.0 °C / 0%`** |
+| `300 W` (`100%`, Stock) | 17,972.1 | 100.0% | 345.4 | `56.0 °C / 31%` | `31.0 °C / 0%` |
+| `330 W` (`110%`, Max VBIOS) | 17,918.4 | 99.7% | 314.7 | `57.0 °C / 31%` | `32.0 °C / 0%` |
+
+*(Note: With the dual 140mm bottom intake fans at 1 cm, GPU 1 never exceeds `57.0 °C` and stays locked on its `30–31%` minimum fan floor even at `330 W`.)*
 
 ---
 

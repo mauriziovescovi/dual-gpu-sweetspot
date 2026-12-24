@@ -13,7 +13,7 @@ By capping the hotter/coupled GPU slightly lower and tuning the cooler/primary G
 
 ---
 
-## Baseline Study: Clara (`2× RTX 3090`, PCIe 4.0 ×16, Antec C8)
+## Rig A — Clara (`2× RTX 3090`, 48 GB VRAM, 720 W Stock TDP, Antec C8)
 
 Chassis & Airflow:
 - **Case:** **Antec C8** adapted for the `ASRockRack ROME2D16-2T` (`EPYC 7402`) motherboard; **GPU 0** (bottom slot) draws fresh outside air directly through the bottom dust filter, while **GPU 1** (upper slot) sits above it with dual rear exhaust fans.
@@ -33,50 +33,7 @@ Predictive prefill curves on `GPU0` (`PL1 = 300 W`):
 
 ---
 
-## Replication Study: Maia (`2× RTX 3060`, Phanteks G500A)
-
-Hardware:
-- **GPU 0:** `NVIDIA GeForce RTX 3060` — **Gigabyte OC** (`0x407B1458`, VBIOS `94.06.25.00.C3`, triple-fan + rear positive-pressure fan feeding the inter-GPU tunnel, `PCIe Gen4 x16`, stock `170 W`, max `240 W`)
-- **GPU 1:** `NVIDIA GeForce RTX 3060` — **NVIDIA Reference** (`0x250410DE`, VBIOS `94.06.2F.00.46`, `PCIe Gen4 x4`, stock `170 W`, max `180 W`, tight clearance above the Phanteks G500A PSU shroud)
-
-### Long-Decode Verification (`42.3K` prefill + `2,048` decode tokens, `qwen4-35b-a3b-ud-iq4_xs`)
-
-| Config (`GPU0/GPU1`) | Total Cap | Prefill (`tok/s`) | `% Ref` | Decode (`tok/s`) | GPU0 (`T / Fan`) | GPU1 (`T / Fan`) |
-|---|---:|---:|---:|---:|---:|---:|
-| `170W / 170W` (Stock) | 340 W | 3514.3 | 100.0% | 91.8 | `64.0 °C / 88%` | `67.0 °C / 38%` |
-| **`160W / 140W` (Asymmetric Sweet Spot)** | **300 W** | **3465.9** | **98.6%** | **93.8** | **`61.0 °C / 86%`** | **`62.0 °C / 0%` (Zero-RPM!)** |
-| `170W / 140W` | 310 W | 3438.9 | 97.9% | 93.2 | `60.0 °C / 85%` | `67.0 °C / 42%` |
-| `150W / 150W` (Symmetric 88% TDP) | 300 W | 3438.9 | 97.9% | 93.9 | `58.0 °C / 84%` | `66.0 °C / 37%` |
-| `130W / 130W` (Symmetric 76% TDP) | 260 W | 3306.1 | 94.1% | 94.3 | `56.0 °C / 83%` | `64.0 °C / 34%` |
-
-*(Note: At the exact same `300 W` total budget as `150W/150W`, shifting `10 W` from the choked bottom card to the free-breathing triple-fan `x16` card — **`160W/140W`** — delivers faster prefill (`3465.9` vs `3438.9 tok/s`, `98.6%` of stock), faster sustained decode than stock (`93.8` vs `91.8 tok/s`), and keeps GPU 1 in **Zero-RPM (`0%` fan, `62.0 °C`)** across the entire 2,048-token run.)*
-
-### Fine-Grained Asymmetric Sweep (`42.3K` prefill + `512` decode tokens, 2 runs/point)
-
-| Config (`GPU0/GPU1`) | `% TDP` | Total Cap | Prefill (`tok/s`) | `% Ref` | Decode (`tok/s`) | GPU0 (`T / Fan`) | GPU1 (`T / Fan`) | `ΔT` |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `170W / 170W` (Stock) | `100% / 100%` | 340 W | 3530.5 | 100.0% | 96.8 | `61.0 °C / 85%` | `68.0 °C / 40%` | `+7.0 °C` |
-| `180W / 160W` | `106% / 94%` | 340 W | 3535.5 | 100.1% | 92.2 | `59.0 °C / 84%` | `67.0 °C / 39%` | `+8.0 °C` |
-| `120W / 150W` | `71% / 88%` | 270 W | 3265.0 | 92.5% | 87.7 | `52.0 °C / 80%` | `65.0 °C / 34%` | `+13.0 °C` |
-| `135W / 150W` | `79% / 88%` | 285 W | 3409.8 | 96.6% | 90.2 | `55.0 °C / 81%` | `66.0 °C / 38%` | `+11.0 °C` |
-| **`150W / 150W` (Efficiency Sweet Spot)** | **`88% / 88%`** | **300 W** | **3474.9** | **98.4%** | **106.6** | **`55.0 °C / 82%`** | **`66.0 °C / 37%`** | **`+11.0 °C`** |
-| `170W / 150W` | `100% / 88%` | 320 W | 3496.7 | 99.0% | 93.0 | `58.0 °C / 84%` | `66.0 °C / 35%` | `+8.0 °C` |
-| `190W / 150W` | `112% / 88%` | 340 W | 3508.1 | 99.4% | 94.7 | `59.0 °C / 84%` | `66.0 °C / 37%` | `+7.0 °C` |
-
-### Normalized Cross-Architecture Insights (`2× RTX 3090` vs `2× RTX 3060` vs `RTX 5070 Ti`)
-1. **Universal `~83–88% TDP` Sweet Spot:**
-   - On **Clara (`2× 3090`)**, `320W/300W` (`86.5% / 85.7% TDP`) retains **`96.2%`** of stock prefill while saving `100 W` and staying below the `66 °C` VBIOS acoustic knee.
-   - On **Maia (`2× 3060`)**, `160W/140W` (`94.1% / 82.4% TDP`, `300 W` total) retains **`98.6%`** of stock prefill while saving `40 W`, improving decode (`93.8` vs `91.8 tok/s`), and keeping GPU 1 in **Zero-RPM (`0%`, `62 °C`)**.
-   - On **Emma (`1× 5070 Ti` NVFP4)**, `250W` (`83.3% TDP`) retains **`97.3%`** (`17,481 tok/s`) and `275W` (`91.7% TDP`) retains **`98.4%`** (`17,680 tok/s`); pushing beyond `100% TDP` (`330 W`) yields `0%` gain.
-2. **Normalized Logarithmic Law (`Prefill(%) = a · ln(%TDP) + b`):**
-   - **Ampere (`Maia RTX 3060`, `71%–112% TDP`):** `Prefill(%) = 14.08 · ln(%TDP) + 34.02` (`R² = 0.813`, `max_err = 1.58%`).
-   - **Blackwell (`Emma RTX 5070 Ti`, `83%–110% TDP`):** `Prefill(%) = 9.66 · ln(%TDP) + 54.77` (`R² = 0.826`, `max_err = 0.74%`).
-3. **Thermal Coupling (`ΔT`):**
-   - Chassis airflow dictates which card gets the higher cap: on Clara (`Antec C8`, bottom intake), `GPU0` gets `+20 W` (`320W/300W`); on Maia (`Phanteks G500A`, PSU shroud choking `GPU1`), `GPU0` gets `+20 W` (`160W/140W`).
-
----
-
-## Blackwell Study: Emma (`2× RTX 5070 Ti`, Antec C8, Dual-GPU Split & Single-GPU NVFP4)
+## Rig B — Emma (`2× RTX 5070 Ti`, 32 GB VRAM, 600 W Stock TDP, Antec C8)
 
 Hardware & Chassis:
 - **Case:** **Antec C8** with **2× 140mm positive-pressure bottom intake fans at 1 cm** feeding GPU 1 directly.
@@ -113,6 +70,51 @@ Hardware & Chassis:
 | `330 W` (`110%`, Max VBIOS) | 17,918.4 | 99.7% | 314.7 | `57.0 °C / 31%` | `32.0 °C / 0%` |
 
 *(Note: With the dual 140mm bottom intake fans at 1 cm, GPU 1 never exceeds `57.0 °C` and stays locked on its `30–31%` minimum fan floor even at `330 W`.)*
+
+---
+
+## Rig C — Maia (`2× RTX 3060`, 24 GB VRAM, 340 W Stock TDP, Phanteks G500A)
+
+Hardware:
+- **GPU 0:** `NVIDIA GeForce RTX 3060` — **Gigabyte OC** (`0x407B1458`, VBIOS `94.06.25.00.C3`, triple-fan + rear positive-pressure fan feeding the inter-GPU tunnel, `PCIe Gen4 x16`, stock `170 W`, max `240 W`)
+- **GPU 1:** `NVIDIA GeForce RTX 3060` — **NVIDIA Reference** (`0x250410DE`, VBIOS `94.06.2F.00.46`, `PCIe Gen4 x4`, stock `170 W`, max `180 W`, tight clearance above the Phanteks G500A PSU shroud)
+
+### Long-Decode Verification (`42.3K` prefill + `2,048` decode tokens, `qwen4-35b-a3b-ud-iq4_xs`)
+
+| Config (`GPU0/GPU1`) | Total Cap | Prefill (`tok/s`) | `% Ref` | Decode (`tok/s`) | GPU0 (`T / Fan`) | GPU1 (`T / Fan`) |
+|---|---:|---:|---:|---:|---:|---:|
+| `170W / 170W` (Stock) | 340 W | 3514.3 | 100.0% | 91.8 | `64.0 °C / 88%` | `67.0 °C / 38%` |
+| **`160W / 140W` (Asymmetric Sweet Spot)** | **300 W** | **3465.9** | **98.6%** | **93.8** | **`61.0 °C / 86%`** | **`62.0 °C / 0%` (Zero-RPM!)** |
+| `170W / 140W` | 310 W | 3438.9 | 97.9% | 93.2 | `60.0 °C / 85%` | `67.0 °C / 42%` |
+| `150W / 150W` (Symmetric 88% TDP) | 300 W | 3438.9 | 97.9% | 93.9 | `58.0 °C / 84%` | `66.0 °C / 37%` |
+| `130W / 130W` (Symmetric 76% TDP) | 260 W | 3306.1 | 94.1% | 94.3 | `56.0 °C / 83%` | `64.0 °C / 34%` |
+
+*(Note: At the exact same `300 W` total budget as `150W/150W`, shifting `10 W` from the choked bottom card to the free-breathing triple-fan `x16` card — **`160W/140W`** — delivers faster prefill (`3465.9` vs `3438.9 tok/s`, `98.6%` of stock), faster sustained decode than stock (`93.8` vs `91.8 tok/s`), and keeps GPU 1 in **Zero-RPM (`0%` fan, `62.0 °C`)** across the entire 2,048-token run.)*
+
+### Fine-Grained Asymmetric Sweep (`42.3K` prefill + `512` decode tokens, 2 runs/point)
+
+| Config (`GPU0/GPU1`) | `% TDP` | Total Cap | Prefill (`tok/s`) | `% Ref` | Decode (`tok/s`) | GPU0 (`T / Fan`) | GPU1 (`T / Fan`) | `ΔT` |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `170W / 170W` (Stock) | `100% / 100%` | 340 W | 3530.5 | 100.0% | 96.8 | `61.0 °C / 85%` | `68.0 °C / 40%` | `+7.0 °C` |
+| `180W / 160W` | `106% / 94%` | 340 W | 3535.5 | 100.1% | 92.2 | `59.0 °C / 84%` | `67.0 °C / 39%` | `+8.0 °C` |
+| `120W / 150W` | `71% / 88%` | 270 W | 3265.0 | 92.5% | 87.7 | `52.0 °C / 80%` | `65.0 °C / 34%` | `+13.0 °C` |
+| `135W / 150W` | `79% / 88%` | 285 W | 3409.8 | 96.6% | 90.2 | `55.0 °C / 81%` | `66.0 °C / 38%` | `+11.0 °C` |
+| **`150W / 150W` (Efficiency Sweet Spot)** | **`88% / 88%`** | **300 W** | **3474.9** | **98.4%** | **106.6** | **`55.0 °C / 82%`** | **`66.0 °C / 37%`** | **`+11.0 °C`** |
+| `170W / 150W` | `100% / 88%` | 320 W | 3496.7 | 99.0% | 93.0 | `58.0 °C / 84%` | `66.0 °C / 35%` | `+8.0 °C` |
+| `190W / 150W` | `112% / 88%` | 340 W | 3508.1 | 99.4% | 94.7 | `59.0 °C / 84%` | `66.0 °C / 37%` | `+7.0 °C` |
+
+---
+
+## Normalized Cross-Architecture Insights (`Rig A` vs `Rig B` vs `Rig C`)
+1. **Universal `~83–88% TDP` Sweet Spot:**
+   - **Rig A — Clara (`2× 3090`):** `320W/300W` (`86.5% / 85.7% TDP`) retains **`96.2%`** of stock prefill while saving `100 W` and staying below the `66 °C` VBIOS acoustic knee.
+   - **Rig B — Emma (`2× 5070 Ti`):** `250W/250W` (`83.3% TDP`) retains **`96.5%`** of stock prefill (`19,135` vs `19,820 tok/s`) with zero decode loss (`254.5 ± 4.4` vs `250.9 ± 2.6 tok/s`) and `-100 W` cap.
+   - **Rig C — Maia (`2× 3060`):** `160W/140W` (`94.1% / 82.4% TDP`, `300 W` total) retains **`98.6%`** of stock prefill while saving `40 W`, improving decode (`93.8` vs `91.8 tok/s`), and keeping GPU 1 in **Zero-RPM (`0%`, `62 °C`)**.
+2. **Normalized Logarithmic Law (`Prefill(%) = a · ln(%TDP) + b`):**
+   - **Ampere (`Rig C — RTX 3060`, `71%–112% TDP`):** `Prefill(%) = 14.08 · ln(%TDP) + 34.02` (`R² = 0.813`, `max_err = 1.58%`).
+   - **Blackwell (`Rig B — RTX 5070 Ti`, `83%–110% TDP`):** `Prefill(%) = 9.66 · ln(%TDP) + 54.77` (`R² = 0.826`, `max_err = 0.74%`).
+3. **Thermal Coupling (`ΔT`):**
+   - Chassis airflow dictates which card gets the higher cap: on Rig A (`Antec C8`, bottom intake), `GPU0` gets `+20 W` (`320W/300W`); on Rig B (`Antec C8`, 2×140mm on `GPU1`), `GPU1` runs `4–12 °C` cooler; on Rig C (`Phanteks G500A`, PSU shroud choking `GPU1`), `GPU0` gets `+20 W` (`160W/140W`).
 
 ---
 

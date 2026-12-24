@@ -118,6 +118,11 @@ Hardware:
 <p align="center">
   <img src="assets/scaling_curves.svg" alt="Normalized Prefill Scaling vs Power Cap (% Stock TDP)" width="100%">
 </p>
+
+**Why the three curves have different slopes:**
+- **RTX 3090 (`GA102`, steeper below 85% TDP):** `24 GB` of power-hungry **GDDR6X** (`384-bit`) draws a fixed `~75–90 W` floor that does not scale down when you lower the power limit, so cuts below `320 W` hit the SM/Tensor Core clocks harder (especially with `gpu-unlock` maximizing FP16/BF16 prefill throughput). Its `320W/300W` (`86.5% TDP`) sweet spot sits right before the steep drop-off while keeping both cards under the `66 °C` VBIOS acoustic knee.
+- **RTX 5070 Ti (`GB203`, flattest efficiency curve):** Built on **TSMC 4N** with more efficient **GDDR7**, it retains `97.3%` prefill already at `250 W` (`83.3% TDP`, minimum VBIOS limit) and completely saturates by `300 W`.
+- **RTX 3060 (`GA106`, high & flat above 80% TDP):** With a smaller `3,584`-core die and light **GDDR6** (`192-bit`, `~20–25 W`), `140–150 W` already saturates the V/F curve (`98.4–98.6%` prefill); additionally, `GPU 1` on a chipset `PCIe Gen4 x4` slot adds a fixed inter-GPU sync overhead that does not scale with GPU watts.
 1. **Universal `~83–88% TDP` Sweet Spot:**
    - **Rig A — Clara (`2× 3090`):** `320W/300W` (`86.5% / 85.7% TDP`) retains **`96.2%`** of stock prefill while saving `100 W` and staying below the `66 °C` VBIOS acoustic knee.
    - **Rig B — Emma (`2× 5070 Ti`):** `250W/250W` (`83.3% TDP`) retains **`96.5%`** of stock prefill (`19,135` vs `19,820 tok/s`) with zero decode loss (`254.5 ± 4.4` vs `250.9 ± 2.6 tok/s`) and `-100 W` cap.

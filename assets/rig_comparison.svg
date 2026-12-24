@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 270" width="920" height="270" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <rect width="920" height="270" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+  <text x="28" y="34" fill="#f0f6fc" font-size="16" font-weight="700">Sweet Spot Summary Across 3 Dual-GPU Rigs</text>
+  <text x="28" y="53" fill="#8b949e" font-size="12">Asymmetric power caps tuned to chassis airflow — max decode speed, minimum fan noise</text>
+
+  <!-- Card 1: Rig A (2x RTX 3090) -->
+  <rect x="28" y="72" width="276" height="174" rx="10" fill="#161b22" stroke="#f78166" stroke-width="1.5"/>
+  <text x="46" y="98" fill="#f78166" font-size="12" font-weight="700">RIG A · AMPERE (48 GB)</text>
+  <text x="46" y="120" fill="#f0f6fc" font-size="17" font-weight="800">2× RTX 3090</text>
+  <text x="46" y="138" fill="#8b949e" font-size="11.5">Antec C8 · Bottom intake</text>
+  <rect x="46" y="152" width="120" height="24" rx="6" fill="#f78166" fill-opacity="0.18"/>
+  <text x="106" y="168" fill="#ffa198" font-size="12.5" font-weight="700" text-anchor="middle">320W / 300W</text>
+  <text x="176" y="168" fill="#56d364" font-size="12" font-weight="700">-100 W cap</text>
+  <text x="46" y="198" fill="#c9d1d9" font-size="12">Prefill: <tspan fill="#f0f6fc" font-weight="700">96.2%</tspan> (7.6k tok/s)</text>
+  <text x="46" y="216" fill="#c9d1d9" font-size="12">Decode: <tspan fill="#56d364" font-weight="700">257–282 tok/s</tspan></text>
+  <text x="46" y="234" fill="#79c0ff" font-size="11.5">58.8 / 63.6 °C · Locked 69% floor</text>
+
+  <!-- Card 2: Rig B (2x RTX 5070 Ti) -->
+  <rect x="322" y="72" width="276" height="174" rx="10" fill="#161b22" stroke="#39d353" stroke-width="1.5"/>
+  <text x="340" y="98" fill="#39d353" font-size="12" font-weight="700">RIG B · BLACKWELL (32 GB)</text>
+  <text x="340" y="120" fill="#f0f6fc" font-size="17" font-weight="800">2× RTX 5070 Ti</text>
+  <text x="340" y="138" fill="#8b949e" font-size="11.5">Antec C8 · 2×140mm bottom fans</text>
+  <rect x="340" y="152" width="120" height="24" rx="6" fill="#39d353" fill-opacity="0.18"/>
+  <text x="400" y="168" fill="#56d364" font-size="12.5" font-weight="700" text-anchor="middle">250W / 250W</text>
+  <text x="470" y="168" fill="#56d364" font-size="12" font-weight="700">-100 W cap</text>
+  <text x="340" y="198" fill="#c9d1d9" font-size="12">Prefill: <tspan fill="#f0f6fc" font-weight="700">96.5%</tspan> (19.1k tok/s)</text>
+  <text x="340" y="216" fill="#c9d1d9" font-size="12">Decode: <tspan fill="#56d364" font-weight="700">254.5 ± 4.4 tok/s</tspan></text>
+  <text x="340" y="234" fill="#79c0ff" font-size="11.5">63.0 / 51.0 °C · Min 30–31% fan</text>
+
+  <!-- Card 3: Rig C (2x RTX 3060) -->
+  <rect x="616" y="72" width="276" height="174" rx="10" fill="#161b22" stroke="#a371f7" stroke-width="1.5"/>
+  <text x="634" y="98" fill="#a371f7" font-size="12" font-weight="700">RIG C · AMPERE (24 GB)</text>
+  <text x="634" y="120" fill="#f0f6fc" font-size="17" font-weight="800">2× RTX 3060</text>
+  <text x="634" y="138" fill="#8b949e" font-size="11.5">Phanteks G500A · Choked GPU1</text>
+  <rect x="634" y="152" width="120" height="24" rx="6" fill="#a371f7" fill-opacity="0.18"/>
+  <text x="694" y="168" fill="#d2a8ff" font-size="12.5" font-weight="700" text-anchor="middle">160W / 140W</text>
+  <text x="764" y="168" fill="#56d364" font-size="12" font-weight="700">-40 W cap</text>
+  <text x="634" y="198" fill="#c9d1d9" font-size="12">Prefill: <tspan fill="#f0f6fc" font-weight="700">98.6%</tspan> (3.5k tok/s)</text>
+  <text x="634" y="216" fill="#c9d1d9" font-size="12">Decode: <tspan fill="#56d364" font-weight="700">93.8 tok/s</tspan> (&gt; stock)</text>
+  <text x="634" y="234" fill="#79c0ff" font-size="11.5">GPU1 Zero-RPM (0% fan, 62 °C)</text>
+</svg>

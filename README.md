@@ -21,6 +21,10 @@ In dual-GPU air-cooled workstations (e.g., `2× RTX 3090` or `2× RTX 3060` in a
 
 By capping the hotter/coupled GPU slightly lower and tuning the cooler/primary GPU just below `T_knee`, you can eliminate fan noise spikes and save ~100 W of peak power budget while keeping >96% of stock prefill speed.
 
+<p align="center">
+  <img src="assets/rig_comparison.svg" alt="Sweet Spot Summary Across 3 Dual-GPU Rigs" width="100%">
+</p>
+
 ---
 
 ## Rig A — Clara (`2× RTX 3090`, 48 GB VRAM, 720 W Stock TDP, Antec C8)
@@ -70,7 +74,8 @@ Hardware & Chassis:
 
 *(Conclusion: With `n = 3` runs per point, capping both RTX 5070 Ti cards at `250 W` (`-100 W` total) retains `96.5%` of prefill throughput with zero decode degradation (`254.5 ± 4.4` vs `250.9 ± 2.6 tok/s`).)*
 
-### Single-GPU Sweep (`GPU 1` only, `96,851` prefill + `2,048` decode tokens)
+<details>
+<summary><b>Expand Single-GPU Sweep (GPU 1 only, 96,851 prefill + 2,048 decode tokens)</b></summary>
 
 | GPU 1 Power Cap (`% TDP`) | Prefill (`tok/s`) | `% Ref` | Decode (`tok/s`) | GPU1 (`T / Fan`) | GPU0 (`T / Fan`) |
 |---|---:|---:|---:|---:|---:|
@@ -80,6 +85,8 @@ Hardware & Chassis:
 | `330 W` (`110%`, Max VBIOS) | 17,918.4 | 99.7% | 314.7 | `57.0 °C / 31%` | `32.0 °C / 0%` |
 
 *(Note: With the dual 140mm bottom intake fans at 1 cm, GPU 1 never exceeds `57.0 °C` and stays locked on its `30–31%` minimum fan floor even at `330 W`.)*
+
+</details>
 
 ---
 
@@ -101,7 +108,8 @@ Hardware:
 
 *(Note: At the exact same `300 W` total budget as `150W/150W`, shifting `10 W` from the choked bottom card to the free-breathing triple-fan `x16` card — **`160W/140W`** — delivers faster prefill (`3465.9` vs `3438.9 tok/s`, `98.6%` of stock), faster sustained decode than stock (`93.8` vs `91.8 tok/s`), and keeps GPU 1 in **Zero-RPM (`0%` fan, `62.0 °C`)** across the entire 2,048-token run.)*
 
-### Fine-Grained Asymmetric Sweep (`42.3K` prefill + `512` decode tokens, 2 runs/point)
+<details>
+<summary><b>Expand Fine-Grained Asymmetric Sweep (42.3K prefill + 512 decode, 7 configs × 2 runs)</b></summary>
 
 | Config (`GPU0/GPU1`) | `% TDP` | Total Cap | Prefill (`tok/s`) | `% Ref` | Decode (`tok/s`) | GPU0 (`T / Fan`) | GPU1 (`T / Fan`) | `ΔT` |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -112,6 +120,8 @@ Hardware:
 | **`150W / 150W` (Efficiency Sweet Spot)** | **`88% / 88%`** | **300 W** | **3474.9** | **98.4%** | **106.6** | **`55.0 °C / 82%`** | **`66.0 °C / 37%`** | **`+11.0 °C`** |
 | `170W / 150W` | `100% / 88%` | 320 W | 3496.7 | 99.0% | 93.0 | `58.0 °C / 84%` | `66.0 °C / 35%` | `+8.0 °C` |
 | `190W / 150W` | `112% / 88%` | 340 W | 3508.1 | 99.4% | 94.7 | `59.0 °C / 84%` | `66.0 °C / 37%` | `+7.0 °C` |
+
+</details>
 
 ---
 

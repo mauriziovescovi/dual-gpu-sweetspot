@@ -21,6 +21,10 @@ Nelle workstation dual-GPU raffreddate ad aria (es. `2× RTX 3090`, `2× RTX 507
 
 Limitando leggermente di più la GPU termicamente svantaggiata e regolando la GPU principale appena sotto `T_knee`, si eliminano gli sbalzi di rumore e si risparmiano `40–100 W` di picco mantenendo il `96–99%` della velocità di prefill stock e il `100%` del decode.
 
+<p align="center">
+  <img src="assets/rig_comparison.svg" alt="Riepilogo Sweet Spot sui 3 Rig Dual-GPU" width="100%">
+</p>
+
 ---
 
 ## Rig A — Clara (`2× RTX 3090`, 48 GB VRAM, 720 W TDP Stock, Antec C8)
@@ -70,7 +74,8 @@ Hardware e flussi d'aria:
 
 *(Conclusione: su `n = 3` run per punto, limitare entrambe le RTX 5070 Ti a `250 W` (`-100 W` totali) conserva il `96.5%` del prefill senza alcuna perdita in decode: `254.5 ± 4.4` vs `250.9 ± 2.6 tok/s`.)*
 
-### Sweep Single-GPU (`solo GPU 1`, `96,851` prefill + `2,048` decode)
+<details>
+<summary><b>Espandi Sweep Single-GPU (solo GPU 1, 96,851 prefill + 2,048 decode)</b></summary>
 
 | Power Cap GPU 1 (`% TDP`) | Prefill (`tok/s`) | `% Ref` | Decode (`tok/s`) | GPU1 (`T / Fan`) | GPU0 (`T / Fan`) |
 |---|---:|---:|---:|---:|---:|
@@ -78,6 +83,8 @@ Hardware e flussi d'aria:
 | **`275 W` (`91.7%`, Efficienza)** | **17,680.2** | **98.4%** | **300.8** | **`53.0 °C / 31%`** | **`31.0 °C / 0%`** |
 | `300 W` (`100%`, Stock) | 17,972.1 | 100.0% | 345.4 | `56.0 °C / 31%` | `31.0 °C / 0%` |
 | `330 W` (`110%`, Max VBIOS) | 17,918.4 | 99.7% | 314.7 | `57.0 °C / 31%` | `32.0 °C / 0%` |
+
+</details>
 
 ---
 
@@ -99,7 +106,8 @@ Hardware e flussi d'aria:
 
 *(Nota: a parità esatta di `300 W` totali con `150W/150W`, spostare `10 W` dalla scheda inferiore soffocata a quella superiore triventola `x16` — **`160W/140W`** — migliora il prefill (`3465.9` vs `3438.9 tok/s`, `98.6%` dello stock), mantiene il decode sopra lo stock (`93.8` vs `91.8 tok/s`) e lascia GPU 1 in **Zero-RPM (`0%` ventola, `62.0 °C`)** per tutti i 2.048 token.)*
 
-### Sweep Asimmetrico Dettagliato (`42.3K` prefill + `512` decode, 2 run/punto)
+<details>
+<summary><b>Espandi Sweep Asimmetrico Dettagliato (42.3K prefill + 512 decode, 7 config × 2 run)</b></summary>
 
 | Config (`GPU0/GPU1`) | `% TDP` | Cap Totale | Prefill (`tok/s`) | `% Ref` | Decode (`tok/s`) | GPU0 (`T / Fan`) | GPU1 (`T / Fan`) | `ΔT` |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -110,6 +118,8 @@ Hardware e flussi d'aria:
 | **`150W / 150W` (Efficienza)** | **`88% / 88%`** | **300 W** | **3474.9** | **98.4%** | **106.6** | **`55.0 °C / 82%`** | **`66.0 °C / 37%`** | **`+11.0 °C`** |
 | `170W / 150W` | `100% / 88%` | 320 W | 3496.7 | 99.0% | 93.0 | `58.0 °C / 84%` | `66.0 °C / 35%` | `+8.0 °C` |
 | `190W / 150W` | `112% / 88%` | 340 W | 3508.1 | 99.4% | 94.7 | `59.0 °C / 84%` | `66.0 °C / 37%` | `+7.0 °C` |
+
+</details>
 
 ---
 

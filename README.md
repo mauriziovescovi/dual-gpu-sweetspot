@@ -30,9 +30,23 @@ Predictive prefill curves on `GPU0` (`PL1 = 300 W`):
 
 ---
 
-## Replication Study: Maia (`2× RTX 3060`, Gigabyte OC + NVIDIA Reference)
+## Replication Study: Maia (`2× RTX 3060`, Phanteks G500A)
 
-Tested on `qwen4-35b-a3b-ud-iq4_xs` via Strata (`42,284` prefill + `512` decode tokens, 1 Hz telemetry, 2 runs per point; stock TDP = `170 W / 170 W`):
+Hardware:
+- **GPU 0:** `NVIDIA GeForce RTX 3060` — **Gigabyte OC** (`0x407B1458`, VBIOS `94.06.25.00.C3`, triple-fan + rear positive-pressure fan feeding the inter-GPU tunnel, `PCIe Gen4 x16`, stock `170 W`, max `240 W`)
+- **GPU 1:** `NVIDIA GeForce RTX 3060` — **NVIDIA Reference** (`0x250410DE`, VBIOS `94.06.2F.00.46`, `PCIe Gen4 x4`, stock `170 W`, max `180 W`, tight clearance above the Phanteks G500A PSU shroud)
+
+### Long-Decode Verification (`42.3K` prefill + `2,048` decode tokens, 2 runs/point, `qwen4-35b-a3b-ud-iq4_xs`)
+
+| Config (`GPU0/GPU1`) | Total Cap | Prefill (`tok/s`) | `% Ref` | Decode (`tok/s`) | GPU0 (`T / Fan`) | GPU1 (`T / Fan`) |
+|---|---:|---:|---:|---:|---:|---:|
+| `170W / 170W` (Stock) | 340 W | 3514.3 | 100.0% | 91.8 | `64.0 °C / 88%` | `67.0 °C / 38%` |
+| **`150W / 150W` (88% TDP)** | **300 W** | **3438.9** | **97.9%** | **93.9** | **`58.0 °C / 84%`** | **`66.0 °C / 37%`** |
+| `130W / 130W` (76% TDP) | 260 W | 3306.1 | 94.1% | 94.3 | `56.0 °C / 83%` | `64.0 °C / 34%` |
+
+*(Note: 150W/150W keeps GPU0 below its `60.0 °C` VBIOS step (`79% → 87%`), drops GPU0 by `-6.0 °C`, saves `40 W`, and slightly improves sustained decode from `91.8` to `93.9 tok/s`.)*
+
+### Fine-Grained Asymmetric Sweep (`42.3K` prefill + `512` decode tokens, 2 runs/point)
 
 | Config (`GPU0/GPU1`) | `% TDP` | Total Cap | Prefill (`tok/s`) | `% Ref` | Decode (`tok/s`) | GPU0 (`T / Fan`) | GPU1 (`T / Fan`) | `ΔT` |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|

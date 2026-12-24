@@ -1,0 +1,673 @@
+{
+  "generated_at_utc": "2026-12-24T16:45:26.425847+00:00",
+  "runs": [
+    {
+      "config_id": "170W/170W",
+      "pl_map": {
+        "0": 170,
+        "1": 170
+      },
+      "run_idx": 1,
+      "prompt_tokens": 42284,
+      "completion_tokens": 2048,
+      "ttft_s": 12.0171,
+      "total_s": 34.2839,
+      "prefill_tok_s": 3523.5,
+      "decode_tok_s": 91.6,
+      "prefill_source": "timings",
+      "decode_source": "timings",
+      "gpu_stats": {
+        "0": {
+          "temp_max_c": 64.0,
+          "temp_avg_c": 61.2,
+          "fan_max_pct": 88.0,
+          "fan_avg_pct": 78.5,
+          "power_avg_w": 141.0,
+          "util_avg_pct": 70.4
+        },
+        "1": {
+          "temp_max_c": 64.0,
+          "temp_avg_c": 59.0,
+          "fan_max_pct": 30.0,
+          "fan_avg_pct": 24.7,
+          "power_avg_w": 112.9,
+          "util_avg_pct": 58.4
+        }
+      }
+    },
+    {
+      "config_id": "170W/170W",
+      "pl_map": {
+        "0": 170,
+        "1": 170
+      },
+      "run_idx": 2,
+      "prompt_tokens": 42283,
+      "completion_tokens": 2048,
+      "ttft_s": 12.0822,
+      "total_s": 34.2334,
+      "prefill_tok_s": 3505.1,
+      "decode_tok_s": 92.1,
+      "prefill_source": "timings",
+      "decode_source": "timings",
+      "gpu_stats": {
+        "0": {
+          "temp_max_c": 59.0,
+          "temp_avg_c": 57.0,
+          "fan_max_pct": 85.0,
+          "fan_avg_pct": 83.4,
+          "power_avg_w": 139.6,
+          "util_avg_pct": 69.4
+        },
+        "1": {
+          "temp_max_c": 67.0,
+          "temp_avg_c": 60.7,
+          "fan_max_pct": 38.0,
+          "fan_avg_pct": 35.1,
+          "power_avg_w": 110.2,
+          "util_avg_pct": 55.4
+        }
+      }
+    },
+    {
+      "config_id": "150W/150W",
+      "pl_map": {
+        "0": 150,
+        "1": 150
+      },
+      "run_idx": 1,
+      "prompt_tokens": 42283,
+      "completion_tokens": 2048,
+      "ttft_s": 12.4071,
+      "total_s": 34.4331,
+      "prefill_tok_s": 3413.8,
+      "decode_tok_s": 92.6,
+      "prefill_source": "timings",
+      "decode_source": "timings",
+      "gpu_stats": {
+        "0": {
+          "temp_max_c": 58.0,
+          "temp_avg_c": 55.5,
+          "fan_max_pct": 84.0,
+          "fan_avg_pct": 81.9,
+          "power_avg_w": 134.6,
+          "util_avg_pct": 65.1
+        },
+        "1": {
+          "temp_max_c": 64.0,
+          "temp_avg_c": 61.4,
+          "fan_max_pct": 35.0,
+          "fan_avg_pct": 33.3,
+          "power_avg_w": 107.0,
+          "util_avg_pct": 58.5
+        }
+      }
+    },
+    {
+      "config_id": "150W/150W",
+      "pl_map": {
+        "0": 150,
+        "1": 150
+      },
+      "run_idx": 2,
+      "prompt_tokens": 42282,
+      "completion_tokens": 2048,
+      "ttft_s": 12.2249,
+      "total_s": 33.6574,
+      "prefill_tok_s": 3464.1,
+      "decode_tok_s": 95.2,
+      "prefill_source": "timings",
+      "decode_source": "timings",
+      "gpu_stats": {
+        "0": {
+          "temp_max_c": 58.0,
+          "temp_avg_c": 54.7,
+          "fan_max_pct": 83.0,
+          "fan_avg_pct": 81.9,
+          "power_avg_w": 133.1,
+          "util_avg_pct": 69.9
+        },
+        "1": {
+          "temp_max_c": 66.0,
+          "temp_avg_c": 61.8,
+          "fan_max_pct": 37.0,
+          "fan_avg_pct": 34.8,
+          "power_avg_w": 105.9,
+          "util_avg_pct": 57.3
+        }
+      }
+    },
+    {
+      "config_id": "130W/130W",
+      "pl_map": {
+        "0": 130,
+        "1": 130
+      },
+      "run_idx": 1,
+      "prompt_tokens": 42283,
+      "completion_tokens": 2048,
+      "ttft_s": 12.8271,
+      "total_s": 34.3017,
+      "prefill_tok_s": 3301.6,
+      "decode_tok_s": 95.0,
+      "prefill_source": "timings",
+      "decode_source": "timings",
+      "gpu_stats": {
+        "0": {
+          "temp_max_c": 56.0,
+          "temp_avg_c": 53.6,
+          "fan_max_pct": 83.0,
+          "fan_avg_pct": 81.0,
+          "power_avg_w": 123.7,
+          "util_avg_pct": 70.0
+        },
+        "1": {
+          "temp_max_c": 64.0,
+          "temp_avg_c": 61.3,
+          "fan_max_pct": 31.0,
+          "fan_avg_pct": 30.6,
+          "power_avg_w": 101.5,
+          "util_avg_pct": 59.0
+        }
+      }
+    },
+    {
+      "config_id": "130W/130W",
+      "pl_map": {
+        "0": 130,
+        "1": 130
+      },
+      "run_idx": 2,
+      "prompt_tokens": 42284,
+      "completion_tokens": 2048,
+      "ttft_s": 12.7907,
+      "total_s": 34.5573,
+      "prefill_tok_s": 3310.6,
+      "decode_tok_s": 93.7,
+      "prefill_source": "timings",
+      "decode_source": "timings",
+      "gpu_stats": {
+        "0": {
+          "temp_max_c": 56.0,
+          "temp_avg_c": 52.9,
+          "fan_max_pct": 83.0,
+          "fan_avg_pct": 80.8,
+          "power_avg_w": 121.8,
+          "util_avg_pct": 69.3
+        },
+        "1": {
+          "temp_max_c": 64.0,
+          "temp_avg_c": 61.9,
+          "fan_max_pct": 34.0,
+          "fan_avg_pct": 32.3,
+          "power_avg_w": 100.5,
+          "util_avg_pct": 56.5
+        }
+      }
+    }
+  ],
+  "analysis": {
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 3060",
+        "power_limit_w": 180.0,
+        "power_default_w": 170.0,
+        "power_min_w": 100.0,
+        "power_max_w": 240.0,
+        "temp_c": 44.0,
+        "fan_pct": 0.0
+      },
+      {
+        "index": 1,
+        "name": "NVIDIA GeForce RTX 3060",
+        "power_limit_w": 160.0,
+        "power_default_w": 170.0,
+        "power_min_w": 100.0,
+        "power_max_w": 180.0,
+        "temp_c": 42.0,
+        "fan_pct": 0.0
+      }
+    ],
+    "acoustic_knees": {
+      "0": {
+        "gpu_idx": 0,
+        "t_knee_c": 60.0,
+        "fan_floor_pct": 79.0,
+        "fan_post_knee_pct": 87.0,
+        "zero_rpm_max_temp_c": 47.0,
+        "method": "plateau_step",
+        "temp_fan_curve": [
+          {
+            "temp_c": 38.0,
+            "fan_pct": 79.0,
+            "n": 1.0
+          },
+          {
+            "temp_c": 39.0,
+            "fan_pct": 79.0,
+            "n": 1.0
+          },
+          {
+            "temp_c": 40.0,
+            "fan_pct": 79.0,
+            "n": 2.0
+          },
+          {
+            "temp_c": 41.0,
+            "fan_pct": 79.0,
+            "n": 1.0
+          },
+          {
+            "temp_c": 42.0,
+            "fan_pct": 80.0,
+            "n": 1.0
+          },
+          {
+            "temp_c": 44.0,
+            "fan_pct": 0.0,
+            "n": 3.0
+          },
+          {
+            "temp_c": 45.0,
+            "fan_pct": 0.0,
+            "n": 1.0
+          },
+          {
+            "temp_c": 46.0,
+            "fan_pct": 78.5,
+            "n": 2.0
+          },
+          {
+            "temp_c": 47.0,
+            "fan_pct": 0.0,
+            "n": 1.0
+          },
+          {
+            "temp_c": 48.0,
+            "fan_pct": 78.0,
+            "n": 1.0
+          },
+          {
+            "temp_c": 50.0,
+            "fan_pct": 80.5,
+            "n": 2.0
+          },
+          {
+            "temp_c": 51.0,
+            "fan_pct": 79.0,
+            "n": 3.0
+          },
+          {
+            "temp_c": 52.0,
+            "fan_pct": 79.0,
+            "n": 6.0
+          },
+          {
+            "temp_c": 53.0,
+            "fan_pct": 80.0,
+            "n": 14.0
+          },
+          {
+            "temp_c": 54.0,
+            "fan_pct": 81.0,
+            "n": 21.0
+          },
+          {
+            "temp_c": 55.0,
+            "fan_pct": 82.0,
+            "n": 33.0
+          },
+          {
+            "temp_c": 56.0,
+            "fan_pct": 83.0,
+            "n": 33.0
+          },
+          {
+            "temp_c": 57.0,
+            "fan_pct": 83.0,
+            "n": 31.0
+          },
+          {
+            "temp_c": 58.0,
+            "fan_pct": 84.0,
+            "n": 14.0
+          },
+          {
+            "temp_c": 59.0,
+            "fan_pct": 82.0,
+            "n": 5.0
+          },
+          {
+            "temp_c": 60.0,
+            "fan_pct": 87.0,
+            "n": 1.0
+          },
+          {
+            "temp_c": 61.0,
+            "fan_pct": 87.0,
+            "n": 21.0
+          },
+          {
+            "temp_c": 62.0,
+            "fan_pct": 53.0,
+            "n": 4.0
+          },
+          {
+            "temp_c": 63.0,
+            "fan_pct": 71.5,
+            "n": 2.0
+          },
+          {
+            "temp_c": 64.0,
+            "fan_pct": 85.0,
+            "n": 5.0
+          }
+        ]
+      },
+      "1": {
+        "gpu_idx": 1,
+        "t_knee_c": 60.0,
+        "fan_floor_pct": 30.0,
+        "fan_post_knee_pct": 34.5,
+        "zero_rpm_max_temp_c": 43.0,
+        "method": "plateau_step",
+        "temp_fan_curve": [
+          {
+            "temp_c": 42.0,
+            "fan_pct": 0.0,
+            "n": 3.0
+          },
+          {
+            "temp_c": 43.0,
+            "fan_pct": 0.0,
+            "n": 1.0
+          },
+          {
+            "temp_c": 48.0,
+            "fan_pct": 30.0,
+            "n": 2.0
+          },
+          {
+            "temp_c": 50.0,
+            "fan_pct": 30.0,
+            "n": 1.0
+          },
+          {
+            "temp_c": 54.0,
+            "fan_pct": 15.0,
+            "n": 2.0
+          },
+          {
+            "temp_c": 55.0,
+            "fan_pct": 30.0,
+            "n": 1.0
+          },
+          {
+            "temp_c": 57.0,
+            "fan_pct": 30.0,
+            "n": 9.0
+          },
+          {
+            "temp_c": 58.0,
+            "fan_pct": 30.0,
+            "n": 11.0
+          },
+          {
+            "temp_c": 59.0,
+            "fan_pct": 30.0,
+            "n": 13.0
+          },
+          {
+            "temp_c": 60.0,
+            "fan_pct": 34.5,
+            "n": 22.0
+          },
+          {
+            "temp_c": 61.0,
+            "fan_pct": 35.0,
+            "n": 45.0
+          },
+          {
+            "temp_c": 62.0,
+            "fan_pct": 33.0,
+            "n": 45.0
+          },
+          {
+            "temp_c": 63.0,
+            "fan_pct": 31.0,
+            "n": 36.0
+          },
+          {
+            "temp_c": 64.0,
+            "fan_pct": 31.0,
+            "n": 14.0
+          },
+          {
+            "temp_c": 65.0,
+            "fan_pct": 32.0,
+            "n": 2.0
+          },
+          {
+            "temp_c": 66.0,
+            "fan_pct": 33.0,
+            "n": 1.0
+          },
+          {
+            "temp_c": 67.0,
+            "fan_pct": 34.0,
+            "n": 1.0
+          }
+        ]
+      }
+    },
+    "idle_temps_c": {
+      "0": 44.2,
+      "1": 42.2
+    },
+    "delta_t_idle_gpu1_minus_gpu0_c": -2.0,
+    "reference_config_id": "170W/170W",
+    "configs": [
+      {
+        "config_id": "170W/170W",
+        "pl_map": {
+          "0": 170,
+          "1": 170
+        },
+        "total_pl_w": 340,
+        "tdp_pct_map": {
+          "0": 100.0,
+          "1": 100.0
+        },
+        "n_runs": 2,
+        "prefill_mean_tok_s": 3514.3,
+        "prefill_std_tok_s": 13.01,
+        "decode_mean_tok_s": 91.85,
+        "decode_std_tok_s": 0.35,
+        "per_gpu": {
+          "0": {
+            "pl_w": 170,
+            "pl_pct_tdp": 100.0,
+            "temp_peak_c": 64.0,
+            "temp_avg_c": 59.1,
+            "fan_peak_pct": 88.0,
+            "power_avg_w": 140.3
+          },
+          "1": {
+            "pl_w": 170,
+            "pl_pct_tdp": 100.0,
+            "temp_peak_c": 67.0,
+            "temp_avg_c": 59.9,
+            "fan_peak_pct": 38.0,
+            "power_avg_w": 111.6
+          }
+        },
+        "delta_t_gpu1_minus_gpu0_c": 3.0,
+        "below_acoustic_knee": false,
+        "knee_overshoot_c": 7.0,
+        "prefill_pct_vs_ref": 100.0
+      },
+      {
+        "config_id": "150W/150W",
+        "pl_map": {
+          "0": 150,
+          "1": 150
+        },
+        "total_pl_w": 300,
+        "tdp_pct_map": {
+          "0": 88.2,
+          "1": 88.2
+        },
+        "n_runs": 2,
+        "prefill_mean_tok_s": 3438.95,
+        "prefill_std_tok_s": 35.57,
+        "decode_mean_tok_s": 93.9,
+        "decode_std_tok_s": 1.84,
+        "per_gpu": {
+          "0": {
+            "pl_w": 150,
+            "pl_pct_tdp": 88.2,
+            "temp_peak_c": 58.0,
+            "temp_avg_c": 55.1,
+            "fan_peak_pct": 84.0,
+            "power_avg_w": 133.8
+          },
+          "1": {
+            "pl_w": 150,
+            "pl_pct_tdp": 88.2,
+            "temp_peak_c": 66.0,
+            "temp_avg_c": 61.6,
+            "fan_peak_pct": 37.0,
+            "power_avg_w": 106.5
+          }
+        },
+        "delta_t_gpu1_minus_gpu0_c": 8.0,
+        "below_acoustic_knee": false,
+        "knee_overshoot_c": 6.0,
+        "prefill_pct_vs_ref": 97.86
+      },
+      {
+        "config_id": "130W/130W",
+        "pl_map": {
+          "0": 130,
+          "1": 130
+        },
+        "total_pl_w": 260,
+        "tdp_pct_map": {
+          "0": 76.5,
+          "1": 76.5
+        },
+        "n_runs": 2,
+        "prefill_mean_tok_s": 3306.1,
+        "prefill_std_tok_s": 6.36,
+        "decode_mean_tok_s": 94.35,
+        "decode_std_tok_s": 0.92,
+        "per_gpu": {
+          "0": {
+            "pl_w": 130,
+            "pl_pct_tdp": 76.5,
+            "temp_peak_c": 56.0,
+            "temp_avg_c": 53.2,
+            "fan_peak_pct": 83.0,
+            "power_avg_w": 122.8
+          },
+          "1": {
+            "pl_w": 130,
+            "pl_pct_tdp": 76.5,
+            "temp_peak_c": 64.0,
+            "temp_avg_c": 61.6,
+            "fan_peak_pct": 34.0,
+            "power_avg_w": 101.0
+          }
+        },
+        "delta_t_gpu1_minus_gpu0_c": 8.0,
+        "below_acoustic_knee": false,
+        "knee_overshoot_c": 4.0,
+        "prefill_pct_vs_ref": 94.08
+      }
+    ],
+    "curve_fits": {},
+    "sweet_spot": {
+      "config": {
+        "config_id": "130W/130W",
+        "pl_map": {
+          "0": 130,
+          "1": 130
+        },
+        "total_pl_w": 260,
+        "tdp_pct_map": {
+          "0": 76.5,
+          "1": 76.5
+        },
+        "n_runs": 2,
+        "prefill_mean_tok_s": 3306.1,
+        "prefill_std_tok_s": 6.36,
+        "decode_mean_tok_s": 94.35,
+        "decode_std_tok_s": 0.92,
+        "per_gpu": {
+          "0": {
+            "pl_w": 130,
+            "pl_pct_tdp": 76.5,
+            "temp_peak_c": 56.0,
+            "temp_avg_c": 53.2,
+            "fan_peak_pct": 83.0,
+            "power_avg_w": 122.8
+          },
+          "1": {
+            "pl_w": 130,
+            "pl_pct_tdp": 76.5,
+            "temp_peak_c": 64.0,
+            "temp_avg_c": 61.6,
+            "fan_peak_pct": 34.0,
+            "power_avg_w": 101.0
+          }
+        },
+        "delta_t_gpu1_minus_gpu0_c": 8.0,
+        "below_acoustic_knee": false,
+        "knee_overshoot_c": 4.0,
+        "prefill_pct_vs_ref": 94.08
+      },
+      "reason": "All configs reached acoustic knee; selected minimum overshoot with highest prefill.",
+      "efficiency_config": {
+        "config_id": "170W/170W",
+        "pl_map": {
+          "0": 170,
+          "1": 170
+        },
+        "total_pl_w": 340,
+        "tdp_pct_map": {
+          "0": 100.0,
+          "1": 100.0
+        },
+        "n_runs": 2,
+        "prefill_mean_tok_s": 3514.3,
+        "prefill_std_tok_s": 13.01,
+        "decode_mean_tok_s": 91.85,
+        "decode_std_tok_s": 0.35,
+        "per_gpu": {
+          "0": {
+            "pl_w": 170,
+            "pl_pct_tdp": 100.0,
+            "temp_peak_c": 64.0,
+            "temp_avg_c": 59.1,
+            "fan_peak_pct": 88.0,
+            "power_avg_w": 140.3
+          },
+          "1": {
+            "pl_w": 170,
+            "pl_pct_tdp": 100.0,
+            "temp_peak_c": 67.0,
+            "temp_avg_c": 59.9,
+            "fan_peak_pct": 38.0,
+            "power_avg_w": 111.6
+          }
+        },
+        "delta_t_gpu1_minus_gpu0_c": 3.0,
+        "below_acoustic_knee": false,
+        "knee_overshoot_c": 7.0,
+        "prefill_pct_vs_ref": 100.0
+      },
+      "efficiency_reason": "Lowest total power cap achieving >= 98.0% of reference prefill."
+    }
+  }
+}

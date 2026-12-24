@@ -52,6 +52,30 @@ class GPUInfo:
     power_max_w: float
     temp_c: float | None = None
     fan_pct: float | None = None
+    sub_device_id: str | None = None
+    vbios_version: str | None = None
+    pci_bus_id: str | None = None
+    pcie_link: str | None = None
+
+
+_SUBVENDOR_MAP = {
+    "10DE": "NVIDIA",
+    "1458": "Gigabyte",
+    "1043": "ASUS",
+    "1462": "MSI",
+    "3842": "EVGA",
+    "196E": "PNY",
+    "1569": "Palit",
+    "10B0": "Gainward",
+    "19DA": "Zotac",
+}
+
+
+def _decode_subvendor(sub_device_id: str | None) -> str:
+    if not sub_device_id or len(sub_device_id) < 4:
+        return "Unknown"
+    vid = sub_device_id[-4:].upper()
+    return _SUBVENDOR_MAP.get(vid, f"0x{vid}")
 
 
 @dataclass
@@ -144,6 +168,13 @@ def query_gpus() -> list[GPUInfo]:
         "power.max_limit",
         "temperature.gpu",
         "fan.speed",
+        "pci.sub_device_id",
+        "vbios_version",
+        "pci.bus_id",
+        "pcie.link.gen.max",
+        "pcie.link.width.max",
+        "pcie.link.gen.current",
+        "pcie.link.width.current",
     ]
     out = _run_cmd([
         "nvidia-smi",
@@ -157,6 +188,19 @@ def query_gpus() -> list[GPUInfo]:
         parts = [p.strip() for p in line.split(",")]
         if len(parts) < 8:
             continue
+        sub_id = parts[8] if len(parts) > 8 and not parts[8].startswith("[") else None
+        vbios = parts[9] if len(parts) > 9 and not parts[9].startswith("[") else None
+        bus_id = parts[10] if len(parts) > 10 and not parts[10].startswith("[") else None
+        gen_max = parts[11] if len(parts) > 11 and not parts[11].startswith("[") else None
+        wid_max = parts[12] if len(parts) > 12 and not parts[12].startswith("[") else None
+        gen_cur = parts[13] if len(parts) > 13 and not parts[13].startswith("[") else None
+        wid_cur = parts[14] if len(parts) > 14 and not parts[14].startswith("[") else None
+        if gen_max and wid_max and gen_cur and wid_cur:
+            pcie = f"PCIe cur=Gen{gen_cur} x{wid_cur} (max Gen{gen_max} x{wid_max})"
+        elif gen_max and wid_max:
+            pcie = f"PCIe max=Gen{gen_max} x{wid_max}"
+        else:
+            pcie = None
         gpus.append(
             GPUInfo(
                 index=int(parts[0]),
@@ -167,6 +211,10 @@ def query_gpus() -> list[GPUInfo]:
                 power_max_w=float(parts[5]),
                 temp_c=_parse_float(parts[6]),
                 fan_pct=_parse_float(parts[7]),
+                sub_device_id=sub_id,
+                vbios_version=vbios,
+                pci_bus_id=bus_id,
+                pcie_link=pcie,
             )
         )
     return gpus
@@ -403,8 +451,9 @@ def build_long_prefill_prompt(target_chars: int, run_nonce: str) -> str:
         "architectural review with concrete patches.\n\n"
     )
     footer = (
-        "\n\nProvide your complete technical analysis, prioritizing correctness, "
-        "memory layout, and latency predictability."
+        "\n\nWrite an exhaustive, line-by-line technical audit covering every single class "
+        "above, with detailed refactoring patches, memory-layout calculations, and unit test "
+        "cases for each stage. Be thorough and do not abbreviate."
     )
     chunks = [header]
     total = len(header) + len(footer)
@@ -965,8 +1014,17 @@ def print_analysis_report(analysis: dict[str, Any]) -> None:
     print("=" * 78)
 
     for g in analysis["gpus"]:
+        vendor = _decode_subvendor(g.get("sub_device_id"))
+        extras = []
+        if g.get("sub_device_id"):
+            extras.append(f"{vendor} {g['sub_device_id']}")
+        if g.get("vbios_version"):
+            extras.append(f"VBIOS {g['vbios_version']}")
+        if g.get("pcie_link"):
+            extras.append(g["pcie_link"])
+        extra_str = f" [{', '.join(extras)}]" if extras else ""
         print(
-            f"GPU {g['index']}: {g['name']} | stock={g['power_default_w']:.0f}W "
+            f"GPU {g['index']}: {g['name']}{extra_str} | stock={g['power_default_w']:.0f}W "
             f"| range=[{g['power_min_w']:.0f}W, {g['power_max_w']:.0f}W]"
         )
 
@@ -1062,8 +1120,10 @@ def save_outputs(
 def cmd_probe(args: argparse.Namespace) -> int:
     gpus = query_gpus()
     for g in gpus:
+        vendor = _decode_subvendor(g.sub_device_id)
+        extra = f" [{vendor} {g.sub_device_id}, VBIOS {g.vbios_version}, {g.pcie_link}]" if g.sub_device_id else ""
         print(
-            f"GPU {g.index}: {g.name} | current={g.power_limit_w:.0f}W | "
+            f"GPU {g.index}: {g.name}{extra} | current={g.power_limit_w:.0f}W | "
             f"stock={g.power_default_w:.0f}W | min={g.power_min_w:.0f}W | "
             f"max={g.power_max_w:.0f}W | T={g.temp_c}°C | fan={g.fan_pct}%"
         )

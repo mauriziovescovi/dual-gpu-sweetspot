@@ -560,7 +560,10 @@ def detect_acoustic_knee(samples: list[TelemetrySample], gpu_idx: int) -> Acoust
     4. Falls back to piecewise 2-segment linear error minimization if the curve
        ramps smoothly without a discrete step.
     """
-    gpu_samples = [s for s in samples if s.gpu_idx == gpu_idx and s.temp_c is not None and s.fan_pct is not None]
+    gpu_samples = [
+        s for s in samples
+        if s.gpu_idx == gpu_idx and s.phase != "cooldown" and s.temp_c is not None and s.fan_pct is not None
+    ]
     if not gpu_samples:
         return AcousticKnee(gpu_idx, None, None, None, None, "no_fan_data")
 
@@ -605,7 +608,7 @@ def detect_acoustic_knee(samples: list[TelemetrySample], gpu_idx: int) -> Acoust
                 temp_fan_curve=curve,
             )
 
-    # Fallback: piecewise 2-segment linear split minimizing SSE
+    # Fallback: piecewise 2-segment linear split minimizing SSE, only if a real slope knee exists
     if len(active) >= 4:
         xs = [pt["temp_c"] for pt in active]
         ys = [pt["fan_pct"] for pt in active]
@@ -616,16 +619,19 @@ def detect_acoustic_knee(samples: list[TelemetrySample], gpu_idx: int) -> Acoust
             if sse < best_sse:
                 best_sse = sse
                 best_idx = split
-        if best_idx > 0 and (ys[-1] - ys[0]) >= 3.0:
-            return AcousticKnee(
-                gpu_idx=gpu_idx,
-                t_knee_c=xs[best_idx],
-                fan_floor_pct=floor_pct,
-                fan_post_knee_pct=ys[best_idx],
-                zero_rpm_max_temp_c=zero_rpm_max,
-                method="piecewise_linear",
-                temp_fan_curve=curve,
-            )
+        if best_idx > 0:
+            slope_pre = _segment_slope(xs[:best_idx], ys[:best_idx])
+            slope_post = _segment_slope(xs[best_idx:], ys[best_idx:])
+            if (ys[-1] - ys[0]) >= 8.0 and (slope_post - slope_pre) >= 0.35:
+                return AcousticKnee(
+                    gpu_idx=gpu_idx,
+                    t_knee_c=xs[best_idx],
+                    fan_floor_pct=floor_pct,
+                    fan_post_knee_pct=ys[best_idx],
+                    zero_rpm_max_temp_c=zero_rpm_max,
+                    method="piecewise_linear",
+                    temp_fan_curve=curve,
+                )
 
     return AcousticKnee(
         gpu_idx=gpu_idx,
@@ -636,6 +642,15 @@ def detect_acoustic_knee(samples: list[TelemetrySample], gpu_idx: int) -> Acoust
         method="flat_floor_never_exceeded",
         temp_fan_curve=curve,
     )
+
+
+def _segment_slope(xs: list[float], ys: list[float]) -> float:
+    if len(xs) <= 1:
+        return 0.0
+    mx = statistics.mean(xs)
+    my = statistics.mean(ys)
+    denom = sum((x - mx) ** 2 for x in xs)
+    return sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / denom if denom > 1e-12 else 0.0
 
 
 def _segment_sse(xs: list[float], ys: list[float]) -> float:
@@ -840,6 +855,16 @@ def compute_analysis(
         sweet_spot = None
         sweet_reason = "No runs available."
 
+    # Efficiency sweet spot: >= 98% of reference prefill with lowest total power cap
+    eff_candidates = [
+        c for c in summaries
+        if c.get("prefill_pct_vs_ref") is not None and c["prefill_pct_vs_ref"] >= 98.0
+    ]
+    if eff_candidates:
+        eff_spot = min(eff_candidates, key=lambda c: (c["total_pl_w"], -c["prefill_mean_tok_s"]))
+    else:
+        eff_spot = sweet_spot
+
     # Idle thermal delta baseline
     idle_samples = [s for s in samples if s.phase == "idle" and s.temp_c is not None]
     idle_temps: dict[int, float] = {}
@@ -860,6 +885,8 @@ def compute_analysis(
         "sweet_spot": {
             "config": sweet_spot,
             "reason": sweet_reason,
+            "efficiency_config": eff_spot,
+            "efficiency_reason": "Lowest total power cap achieving >= 98.0% of reference prefill.",
         },
     }
 
@@ -987,8 +1014,12 @@ def print_analysis_report(analysis: dict[str, Any]) -> None:
     if sp.get("config"):
         cfg = sp["config"]
         print("\n--- Sweet Spot Recommendation ---")
-        print(f"Winner: {cfg['config_id']} ({cfg['total_pl_w']}W total) -> {cfg['prefill_mean_tok_s']:.1f} tok/s prefill, {cfg['decode_mean_tok_s']:.1f} tok/s decode")
-        print(f"Reason: {sp['reason']}")
+        print(f"Acoustic Winner : {cfg['config_id']} ({cfg['total_pl_w']}W total) -> {cfg['prefill_mean_tok_s']:.1f} tok/s prefill, {cfg['decode_mean_tok_s']:.1f} tok/s decode")
+        print(f"Reason          : {sp['reason']}")
+        ecfg = sp.get("efficiency_config")
+        if ecfg and ecfg["config_id"] != cfg["config_id"]:
+            print(f"Efficiency (>=98%): {ecfg['config_id']} ({ecfg['total_pl_w']}W total) -> {ecfg['prefill_mean_tok_s']:.1f} tok/s ({ecfg.get('prefill_pct_vs_ref')}%)")
+            print(f"Reason          : {sp.get('efficiency_reason')}")
     print("=" * 78 + "\n")
 
 

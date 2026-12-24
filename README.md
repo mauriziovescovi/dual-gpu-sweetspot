@@ -30,6 +30,31 @@ Predictive prefill curves on `GPU0` (`PL1 = 300 W`):
 
 ---
 
+## Replication Study: Maia (`2× RTX 3060`, Gigabyte OC + NVIDIA Reference)
+
+Tested on `qwen4-35b-a3b-ud-iq4_xs` via Strata (`42,284` prefill + `512` decode tokens, 1 Hz telemetry, 2 runs per point; stock TDP = `170 W / 170 W`):
+
+| Config (`GPU0/GPU1`) | `% TDP` | Total Cap | Prefill (`tok/s`) | `% Ref` | Decode (`tok/s`) | GPU0 (`T / Fan`) | GPU1 (`T / Fan`) | `ΔT` |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `170W / 170W` (Stock) | `100% / 100%` | 340 W | 3530.5 | 100.0% | 96.8 | `61.0 °C / 85%` | `68.0 °C / 40%` | `+7.0 °C` |
+| `180W / 160W` | `106% / 94%` | 340 W | 3535.5 | 100.1% | 92.2 | `59.0 °C / 84%` | `67.0 °C / 39%` | `+8.0 °C` |
+| `120W / 150W` | `71% / 88%` | 270 W | 3265.0 | 92.5% | 87.7 | `52.0 °C / 80%` | `65.0 °C / 34%` | `+13.0 °C` |
+| `135W / 150W` | `79% / 88%` | 285 W | 3409.8 | 96.6% | 90.2 | `55.0 °C / 81%` | `66.0 °C / 38%` | `+11.0 °C` |
+| **`150W / 150W` (Efficiency Sweet Spot)** | **`88% / 88%`** | **300 W** | **3474.9** | **98.4%** | **106.6** | **`55.0 °C / 82%`** | **`66.0 °C / 37%`** | **`+11.0 °C`** |
+| `170W / 150W` | `100% / 88%` | 320 W | 3496.7 | 99.0% | 93.0 | `58.0 °C / 84%` | `66.0 °C / 35%` | `+8.0 °C` |
+| `190W / 150W` | `112% / 88%` | 340 W | 3508.1 | 99.4% | 94.7 | `59.0 °C / 84%` | `66.0 °C / 37%` | `+7.0 °C` |
+
+### Normalized Cross-Architecture Insights (`2× RTX 3090` vs `2× RTX 3060`)
+1. **Universal `~86–88% TDP` Sweet Spot:**
+   - On **Clara (`2× 3090`)**, `320W/300W` (`86.5% / 85.7% TDP`) retains **`96.2%`** of stock prefill while saving `100 W` and staying below the `66 °C` VBIOS acoustic knee.
+   - On **Maia (`2× 3060`)**, `150W/150W` (`88.2% / 88.2% TDP`) retains **`98.4%`** of stock prefill while saving `40 W` and dropping GPU0 peak temp by `-6.0 °C` (`61 °C → 55 °C`). Pushing GPU0 beyond `100% TDP` (`180–190 W`) yields `< 0.5%` prefill gain.
+2. **Normalized Logarithmic Law on Ampere (`GPU0`):**
+   - Maia (`70.6%–111.8% TDP`): `Prefill(%) = 14.08 * ln(%TDP) + 34.02` (`R² = 0.813`, `max_err = 1.58%`).
+3. **Thermal Coupling (`ΔT = T_GPU1 - T_GPU0`):**
+   - Maia starts at `ΔT_idle = +5.0 °C` (`50 °C` vs `45 °C`) and reaches `ΔT_load = +7.0 °C` to `+13.0 °C` depending on GPU0 cap, while GPU1 stays on its quiet `31.5%–40%` fan curve (zero-RPM up to `50 °C`).
+
+---
+
 ## Features (`gpu_power_sweep.py`)
 
 - **Zero external dependencies:** Pure Python 3 `stdlib` + `nvidia-smi`.

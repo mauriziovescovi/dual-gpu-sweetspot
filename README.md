@@ -39,15 +39,17 @@ Hardware:
 - **GPU 0:** `NVIDIA GeForce RTX 3060` — **Gigabyte OC** (`0x407B1458`, VBIOS `94.06.25.00.C3`, triple-fan + rear positive-pressure fan feeding the inter-GPU tunnel, `PCIe Gen4 x16`, stock `170 W`, max `240 W`)
 - **GPU 1:** `NVIDIA GeForce RTX 3060` — **NVIDIA Reference** (`0x250410DE`, VBIOS `94.06.2F.00.46`, `PCIe Gen4 x4`, stock `170 W`, max `180 W`, tight clearance above the Phanteks G500A PSU shroud)
 
-### Long-Decode Verification (`42.3K` prefill + `2,048` decode tokens, 2 runs/point, `qwen4-35b-a3b-ud-iq4_xs`)
+### Long-Decode Verification (`42.3K` prefill + `2,048` decode tokens, `qwen4-35b-a3b-ud-iq4_xs`)
 
 | Config (`GPU0/GPU1`) | Total Cap | Prefill (`tok/s`) | `% Ref` | Decode (`tok/s`) | GPU0 (`T / Fan`) | GPU1 (`T / Fan`) |
 |---|---:|---:|---:|---:|---:|---:|
 | `170W / 170W` (Stock) | 340 W | 3514.3 | 100.0% | 91.8 | `64.0 °C / 88%` | `67.0 °C / 38%` |
-| **`150W / 150W` (88% TDP)** | **300 W** | **3438.9** | **97.9%** | **93.9** | **`58.0 °C / 84%`** | **`66.0 °C / 37%`** |
-| `130W / 130W` (76% TDP) | 260 W | 3306.1 | 94.1% | 94.3 | `56.0 °C / 83%` | `64.0 °C / 34%` |
+| **`160W / 140W` (Asymmetric Sweet Spot)** | **300 W** | **3465.9** | **98.6%** | **93.8** | **`61.0 °C / 86%`** | **`62.0 °C / 0%` (Zero-RPM!)** |
+| `170W / 140W` | 310 W | 3438.9 | 97.9% | 93.2 | `60.0 °C / 85%` | `67.0 °C / 42%` |
+| `150W / 150W` (Symmetric 88% TDP) | 300 W | 3438.9 | 97.9% | 93.9 | `58.0 °C / 84%` | `66.0 °C / 37%` |
+| `130W / 130W` (Symmetric 76% TDP) | 260 W | 3306.1 | 94.1% | 94.3 | `56.0 °C / 83%` | `64.0 °C / 34%` |
 
-*(Note: 150W/150W keeps GPU0 below its `60.0 °C` VBIOS step (`79% → 87%`), drops GPU0 by `-6.0 °C`, saves `40 W`, and slightly improves sustained decode from `91.8` to `93.9 tok/s`.)*
+*(Note: At the exact same `300 W` total budget as `150W/150W`, shifting `10 W` from the choked bottom card to the free-breathing triple-fan `x16` card — **`160W/140W`** — delivers faster prefill (`3465.9` vs `3438.9 tok/s`, `98.6%` of stock), faster sustained decode than stock (`93.8` vs `91.8 tok/s`), and keeps GPU 1 in **Zero-RPM (`0%` fan, `62.0 °C`)** across the entire 2,048-token run.)*
 
 ### Fine-Grained Asymmetric Sweep (`42.3K` prefill + `512` decode tokens, 2 runs/point)
 

@@ -1,0 +1,617 @@
+{
+  "generated_at_utc": "2026-12-24T17:22:57.302938+00:00",
+  "runs": [
+    {
+      "config_id": "300W/300W",
+      "pl_map": {
+        "0": 300,
+        "1": 300
+      },
+      "run_idx": 1,
+      "prompt_tokens": 96850,
+      "completion_tokens": 2048,
+      "ttft_s": 12.1874,
+      "total_s": 20.2621,
+      "prefill_tok_s": 19936.2,
+      "decode_tok_s": 253.5,
+      "prefill_source": "timings",
+      "decode_source": "timings",
+      "gpu_stats": {
+        "0": {
+          "temp_max_c": 62.0,
+          "temp_avg_c": 45.8,
+          "fan_max_pct": 30.0,
+          "fan_avg_pct": 15.0,
+          "power_avg_w": 97.7,
+          "util_avg_pct": 37.5
+        },
+        "1": {
+          "temp_max_c": 52.0,
+          "temp_avg_c": 37.5,
+          "fan_max_pct": 30.0,
+          "fan_avg_pct": 1.5,
+          "power_avg_w": 114.3,
+          "util_avg_pct": 40.7
+        }
+      }
+    },
+    {
+      "config_id": "300W/300W",
+      "pl_map": {
+        "0": 300,
+        "1": 300
+      },
+      "run_idx": 2,
+      "prompt_tokens": 96849,
+      "completion_tokens": 2048,
+      "ttft_s": 4.9347,
+      "total_s": 13.1797,
+      "prefill_tok_s": 19678.0,
+      "decode_tok_s": 248.3,
+      "prefill_source": "timings",
+      "decode_source": "timings",
+      "gpu_stats": {
+        "0": {
+          "temp_max_c": 62.0,
+          "temp_avg_c": 49.8,
+          "fan_max_pct": 31.0,
+          "fan_avg_pct": 31.0,
+          "power_avg_w": 125.9,
+          "util_avg_pct": 56.1
+        },
+        "1": {
+          "temp_max_c": 52.0,
+          "temp_avg_c": 42.4,
+          "fan_max_pct": 30.0,
+          "fan_avg_pct": 30.0,
+          "power_avg_w": 156.4,
+          "util_avg_pct": 59.0
+        }
+      }
+    },
+    {
+      "config_id": "300W/300W",
+      "pl_map": {
+        "0": 300,
+        "1": 300
+      },
+      "run_idx": 3,
+      "prompt_tokens": 96852,
+      "completion_tokens": 2048,
+      "ttft_s": 4.8934,
+      "total_s": 13.0889,
+      "prefill_tok_s": 19845.1,
+      "decode_tok_s": 251.0,
+      "prefill_source": "timings",
+      "decode_source": "timings",
+      "gpu_stats": {
+        "0": {
+          "temp_max_c": 59.0,
+          "temp_avg_c": 48.1,
+          "fan_max_pct": 31.0,
+          "fan_avg_pct": 31.0,
+          "power_avg_w": 123.1,
+          "util_avg_pct": 34.1
+        },
+        "1": {
+          "temp_max_c": 54.0,
+          "temp_avg_c": 42.5,
+          "fan_max_pct": 30.0,
+          "fan_avg_pct": 30.0,
+          "power_avg_w": 152.2,
+          "util_avg_pct": 62.5
+        }
+      }
+    },
+    {
+      "config_id": "250W/250W",
+      "pl_map": {
+        "0": 250,
+        "1": 250
+      },
+      "run_idx": 1,
+      "prompt_tokens": 96849,
+      "completion_tokens": 2048,
+      "ttft_s": 5.0706,
+      "total_s": 13.0866,
+      "prefill_tok_s": 19146.9,
+      "decode_tok_s": 255.3,
+      "prefill_source": "timings",
+      "decode_source": "timings",
+      "gpu_stats": {
+        "0": {
+          "temp_max_c": 60.0,
+          "temp_avg_c": 50.8,
+          "fan_max_pct": 30.0,
+          "fan_avg_pct": 6.9,
+          "power_avg_w": 122.9,
+          "util_avg_pct": 56.5
+        },
+        "1": {
+          "temp_max_c": 51.0,
+          "temp_avg_c": 42.8,
+          "fan_max_pct": 30.0,
+          "fan_avg_pct": 30.0,
+          "power_avg_w": 148.9,
+          "util_avg_pct": 58.5
+        }
+      }
+    },
+    {
+      "config_id": "250W/250W",
+      "pl_map": {
+        "0": 250,
+        "1": 250
+      },
+      "run_idx": 2,
+      "prompt_tokens": 96850,
+      "completion_tokens": 2048,
+      "ttft_s": 5.0643,
+      "total_s": 13.3023,
+      "prefill_tok_s": 19171.4,
+      "decode_tok_s": 249.8,
+      "prefill_source": "timings",
+      "decode_source": "timings",
+      "gpu_stats": {
+        "0": {
+          "temp_max_c": 60.0,
+          "temp_avg_c": 50.4,
+          "fan_max_pct": 31.0,
+          "fan_avg_pct": 24.0,
+          "power_avg_w": 119.7,
+          "util_avg_pct": 39.7
+        },
+        "1": {
+          "temp_max_c": 51.0,
+          "temp_avg_c": 42.2,
+          "fan_max_pct": 30.0,
+          "fan_avg_pct": 2.1,
+          "power_avg_w": 143.8,
+          "util_avg_pct": 56.2
+        }
+      }
+    },
+    {
+      "config_id": "250W/250W",
+      "pl_map": {
+        "0": 250,
+        "1": 250
+      },
+      "run_idx": 3,
+      "prompt_tokens": 96850,
+      "completion_tokens": 2048,
+      "ttft_s": 5.0868,
+      "total_s": 13.0071,
+      "prefill_tok_s": 19087.5,
+      "decode_tok_s": 258.4,
+      "prefill_source": "timings",
+      "decode_source": "timings",
+      "gpu_stats": {
+        "0": {
+          "temp_max_c": 63.0,
+          "temp_avg_c": 51.5,
+          "fan_max_pct": 30.0,
+          "fan_avg_pct": 23.1,
+          "power_avg_w": 119.5,
+          "util_avg_pct": 45.0
+        },
+        "1": {
+          "temp_max_c": 51.0,
+          "temp_avg_c": 43.2,
+          "fan_max_pct": 0.0,
+          "fan_avg_pct": 0.0,
+          "power_avg_w": 146.7,
+          "util_avg_pct": 69.4
+        }
+      }
+    }
+  ],
+  "analysis": {
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 5070 Ti",
+        "power_limit_w": 300.0,
+        "power_default_w": 300.0,
+        "power_min_w": 250.0,
+        "power_max_w": 330.0,
+        "temp_c": 39.0,
+        "fan_pct": 0.0,
+        "sub_device_id": "0x143C196E",
+        "vbios_version": "98.03.58.00.23",
+        "pci_bus_id": "00000000:01:00.0",
+        "pcie_link": "PCIe cur=Gen5 x8 (max Gen5 x16)"
+      },
+      {
+        "index": 1,
+        "name": "NVIDIA GeForce RTX 5070 Ti",
+        "power_limit_w": 300.0,
+        "power_default_w": 300.0,
+        "power_min_w": 250.0,
+        "power_max_w": 330.0,
+        "temp_c": 30.0,
+        "fan_pct": 0.0,
+        "sub_device_id": "0x143D196E",
+        "vbios_version": "98.03.58.00.24",
+        "pci_bus_id": "00000000:03:00.0",
+        "pcie_link": "PCIe cur=Gen5 x8 (max Gen5 x16)"
+      }
+    ],
+    "acoustic_knees": {
+      "0": {
+        "gpu_idx": 0,
+        "t_knee_c": 56.0,
+        "fan_floor_pct": 30.0,
+        "fan_post_knee_pct": 15.5,
+        "zero_rpm_max_temp_c": 63.0,
+        "method": "piecewise_linear",
+        "temp_fan_curve": [
+          {
+            "temp_c": 39.0,
+            "fan_pct": 0.0,
+            "n": 10.0
+          },
+          {
+            "temp_c": 40.0,
+            "fan_pct": 15.5,
+            "n": 2.0
+          },
+          {
+            "temp_c": 42.0,
+            "fan_pct": 0.0,
+            "n": 1.0
+          },
+          {
+            "temp_c": 43.0,
+            "fan_pct": 30.0,
+            "n": 1.0
+          },
+          {
+            "temp_c": 44.0,
+            "fan_pct": 31.0,
+            "n": 3.0
+          },
+          {
+            "temp_c": 46.0,
+            "fan_pct": 30.0,
+            "n": 11.0
+          },
+          {
+            "temp_c": 47.0,
+            "fan_pct": 31.0,
+            "n": 9.0
+          },
+          {
+            "temp_c": 48.0,
+            "fan_pct": 31.0,
+            "n": 14.0
+          },
+          {
+            "temp_c": 49.0,
+            "fan_pct": 0.0,
+            "n": 8.0
+          },
+          {
+            "temp_c": 50.0,
+            "fan_pct": 30.0,
+            "n": 10.0
+          },
+          {
+            "temp_c": 51.0,
+            "fan_pct": 31.0,
+            "n": 7.0
+          },
+          {
+            "temp_c": 54.0,
+            "fan_pct": 31.0,
+            "n": 1.0
+          },
+          {
+            "temp_c": 56.0,
+            "fan_pct": 15.5,
+            "n": 2.0
+          },
+          {
+            "temp_c": 59.0,
+            "fan_pct": 30.0,
+            "n": 4.0
+          },
+          {
+            "temp_c": 60.0,
+            "fan_pct": 0.0,
+            "n": 3.0
+          },
+          {
+            "temp_c": 61.0,
+            "fan_pct": 31.0,
+            "n": 1.0
+          },
+          {
+            "temp_c": 62.0,
+            "fan_pct": 0.0,
+            "n": 3.0
+          },
+          {
+            "temp_c": 63.0,
+            "fan_pct": 0.0,
+            "n": 1.0
+          }
+        ]
+      },
+      "1": {
+        "gpu_idx": 1,
+        "t_knee_c": 52.0,
+        "fan_floor_pct": 30.0,
+        "fan_post_knee_pct": 30.0,
+        "zero_rpm_max_temp_c": 50.0,
+        "method": "piecewise_linear",
+        "temp_fan_curve": [
+          {
+            "temp_c": 30.0,
+            "fan_pct": 0.0,
+            "n": 5.0
+          },
+          {
+            "temp_c": 31.0,
+            "fan_pct": 0.0,
+            "n": 7.0
+          },
+          {
+            "temp_c": 32.0,
+            "fan_pct": 15.0,
+            "n": 2.0
+          },
+          {
+            "temp_c": 33.0,
+            "fan_pct": 30.0,
+            "n": 3.0
+          },
+          {
+            "temp_c": 34.0,
+            "fan_pct": 30.0,
+            "n": 1.0
+          },
+          {
+            "temp_c": 36.0,
+            "fan_pct": 0.0,
+            "n": 1.0
+          },
+          {
+            "temp_c": 37.0,
+            "fan_pct": 15.0,
+            "n": 2.0
+          },
+          {
+            "temp_c": 39.0,
+            "fan_pct": 0.0,
+            "n": 4.0
+          },
+          {
+            "temp_c": 40.0,
+            "fan_pct": 0.0,
+            "n": 7.0
+          },
+          {
+            "temp_c": 41.0,
+            "fan_pct": 30.0,
+            "n": 13.0
+          },
+          {
+            "temp_c": 42.0,
+            "fan_pct": 0.0,
+            "n": 24.0
+          },
+          {
+            "temp_c": 43.0,
+            "fan_pct": 0.0,
+            "n": 5.0
+          },
+          {
+            "temp_c": 48.0,
+            "fan_pct": 15.0,
+            "n": 4.0
+          },
+          {
+            "temp_c": 49.0,
+            "fan_pct": 0.0,
+            "n": 1.0
+          },
+          {
+            "temp_c": 50.0,
+            "fan_pct": 0.0,
+            "n": 3.0
+          },
+          {
+            "temp_c": 51.0,
+            "fan_pct": 15.0,
+            "n": 4.0
+          },
+          {
+            "temp_c": 52.0,
+            "fan_pct": 30.0,
+            "n": 3.0
+          },
+          {
+            "temp_c": 53.0,
+            "fan_pct": 30.0,
+            "n": 1.0
+          },
+          {
+            "temp_c": 54.0,
+            "fan_pct": 30.0,
+            "n": 1.0
+          }
+        ]
+      }
+    },
+    "idle_temps_c": {
+      "0": 39.0,
+      "1": 30.0
+    },
+    "delta_t_idle_gpu1_minus_gpu0_c": -9.0,
+    "reference_config_id": "300W/300W",
+    "configs": [
+      {
+        "config_id": "300W/300W",
+        "pl_map": {
+          "0": 300,
+          "1": 300
+        },
+        "total_pl_w": 600,
+        "tdp_pct_map": {
+          "0": 100.0,
+          "1": 100.0
+        },
+        "n_runs": 3,
+        "prefill_mean_tok_s": 19819.77,
+        "prefill_std_tok_s": 130.95,
+        "decode_mean_tok_s": 250.93,
+        "decode_std_tok_s": 2.6,
+        "per_gpu": {
+          "0": {
+            "pl_w": 300,
+            "pl_pct_tdp": 100.0,
+            "temp_peak_c": 62.0,
+            "temp_avg_c": 47.9,
+            "fan_peak_pct": 31.0,
+            "power_avg_w": 115.6
+          },
+          "1": {
+            "pl_w": 300,
+            "pl_pct_tdp": 100.0,
+            "temp_peak_c": 54.0,
+            "temp_avg_c": 40.8,
+            "fan_peak_pct": 30.0,
+            "power_avg_w": 141.0
+          }
+        },
+        "delta_t_gpu1_minus_gpu0_c": -8.0,
+        "below_acoustic_knee": false,
+        "knee_overshoot_c": 6.0,
+        "prefill_pct_vs_ref": 100.0
+      },
+      {
+        "config_id": "250W/250W",
+        "pl_map": {
+          "0": 250,
+          "1": 250
+        },
+        "total_pl_w": 500,
+        "tdp_pct_map": {
+          "0": 83.3,
+          "1": 83.3
+        },
+        "n_runs": 3,
+        "prefill_mean_tok_s": 19135.27,
+        "prefill_std_tok_s": 43.14,
+        "decode_mean_tok_s": 254.5,
+        "decode_std_tok_s": 4.36,
+        "per_gpu": {
+          "0": {
+            "pl_w": 250,
+            "pl_pct_tdp": 83.3,
+            "temp_peak_c": 63.0,
+            "temp_avg_c": 50.9,
+            "fan_peak_pct": 31.0,
+            "power_avg_w": 120.7
+          },
+          "1": {
+            "pl_w": 250,
+            "pl_pct_tdp": 83.3,
+            "temp_peak_c": 51.0,
+            "temp_avg_c": 42.7,
+            "fan_peak_pct": 30.0,
+            "power_avg_w": 146.5
+          }
+        },
+        "delta_t_gpu1_minus_gpu0_c": -12.0,
+        "below_acoustic_knee": false,
+        "knee_overshoot_c": 7.0,
+        "prefill_pct_vs_ref": 96.55
+      }
+    ],
+    "curve_fits": {},
+    "sweet_spot": {
+      "config": {
+        "config_id": "300W/300W",
+        "pl_map": {
+          "0": 300,
+          "1": 300
+        },
+        "total_pl_w": 600,
+        "tdp_pct_map": {
+          "0": 100.0,
+          "1": 100.0
+        },
+        "n_runs": 3,
+        "prefill_mean_tok_s": 19819.77,
+        "prefill_std_tok_s": 130.95,
+        "decode_mean_tok_s": 250.93,
+        "decode_std_tok_s": 2.6,
+        "per_gpu": {
+          "0": {
+            "pl_w": 300,
+            "pl_pct_tdp": 100.0,
+            "temp_peak_c": 62.0,
+            "temp_avg_c": 47.9,
+            "fan_peak_pct": 31.0,
+            "power_avg_w": 115.6
+          },
+          "1": {
+            "pl_w": 300,
+            "pl_pct_tdp": 100.0,
+            "temp_peak_c": 54.0,
+            "temp_avg_c": 40.8,
+            "fan_peak_pct": 30.0,
+            "power_avg_w": 141.0
+          }
+        },
+        "delta_t_gpu1_minus_gpu0_c": -8.0,
+        "below_acoustic_knee": false,
+        "knee_overshoot_c": 6.0,
+        "prefill_pct_vs_ref": 100.0
+      },
+      "reason": "All configs reached acoustic knee; selected minimum overshoot with highest prefill.",
+      "efficiency_config": {
+        "config_id": "300W/300W",
+        "pl_map": {
+          "0": 300,
+          "1": 300
+        },
+        "total_pl_w": 600,
+        "tdp_pct_map": {
+          "0": 100.0,
+          "1": 100.0
+        },
+        "n_runs": 3,
+        "prefill_mean_tok_s": 19819.77,
+        "prefill_std_tok_s": 130.95,
+        "decode_mean_tok_s": 250.93,
+        "decode_std_tok_s": 2.6,
+        "per_gpu": {
+          "0": {
+            "pl_w": 300,
+            "pl_pct_tdp": 100.0,
+            "temp_peak_c": 62.0,
+            "temp_avg_c": 47.9,
+            "fan_peak_pct": 31.0,
+            "power_avg_w": 115.6
+          },
+          "1": {
+            "pl_w": 300,
+            "pl_pct_tdp": 100.0,
+            "temp_peak_c": 54.0,
+            "temp_avg_c": 40.8,
+            "fan_peak_pct": 30.0,
+            "power_avg_w": 141.0
+          }
+        },
+        "delta_t_gpu1_minus_gpu0_c": -8.0,
+        "below_acoustic_knee": false,
+        "knee_overshoot_c": 6.0,
+        "prefill_pct_vs_ref": 100.0
+      },
+      "efficiency_reason": "Lowest total power cap achieving >= 98.0% of reference prefill."
+    }
+  }
+}

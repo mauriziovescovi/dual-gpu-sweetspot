@@ -91,7 +91,16 @@ Hardware:
 | `275W / 275W` (Symmetric) | 550 W | 19,636.7 | 98.6% | 257.4 | `60.0 °C / 30%` | `54.0 °C / 31%` | `-6.0 °C` |
 | **`250W / 250W` (83% TDP)** | **500 W** | **19,185.8** | **96.4%** | **275.5** | **`61.0 °C / 30%`** | **`52.0 °C / 31%`** | **`-9.0 °C`** |
 
-*(Note: Both RTX 5070 Ti cards stay locked on their `30–31%` minimum fan floor across every configuration, with `250W/250W` saving `100 W` and delivering `96.4%` prefill + higher decode.)*
+*(Note: Both RTX 5070 Ti cards stay locked on their `30–31%` minimum fan floor across every configuration, with `250W/250W` saving `100 W` and delivering `96.4%` prefill + full decode.)*
+
+### 3-Run Statistical Verification (`300W/300W` vs `250W/250W`, `96,850` prefill + `2,048` decode tokens)
+
+| Config (`GPU0/GPU1`) | Total Cap | Prefill (`tok/s`, mean ± std) | `% Ref` | Decode (`tok/s`, mean ± std) | GPU0 (`T / Fan`) | GPU1 (`T / Fan`) |
+|---|---:|---:|---:|---:|---:|---:|
+| `300W / 300W` (Stock) | 600 W | 19,819.8 ± 130.9 | 100.0% | 250.9 ± 2.6 | `62.0 °C / 31%` | `54.0 °C / 30%` |
+| **`250W / 250W` (83% TDP)** | **500 W** | **19,135.3 ± 43.2** | **96.5%** | **254.5 ± 4.4** | **`63.0 °C / 31%`** | **`51.0 °C / 30%`** |
+
+*(Conclusion: With `n = 3` runs per point, capping both RTX 5070 Ti cards at `250 W` (`-100 W` total) retains `96.5%` of prefill throughput with zero decode degradation (`254.5 ± 4.4` vs `250.9 ± 2.6 tok/s`).)*
 
 ### Single-GPU Sweep (`GPU 1` only, `96,851` prefill + `2,048` decode tokens)
 

@@ -1,5 +1,7 @@
 # Dual-GPU Asymmetric Power Limit & Acoustic-Thermal Sweet Spot
 
+**English** | [Italiano](README.it.md)
+
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
 ![Python](https://img.shields.io/badge/Python-3.10%2B%20(stdlib%20only)-3776AB.svg)
 ![GPUs](https://img.shields.io/badge/Tested-RTX%203090%20%7C%20RTX%205070%20Ti%20%7C%20RTX%203060-76B900.svg)

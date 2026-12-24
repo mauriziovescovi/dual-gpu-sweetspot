@@ -76,11 +76,12 @@ Hardware:
 
 ---
 
-## Blackwell Study: Emma (`2× RTX 5070 Ti`, Dual-GPU Split & Single-GPU NVFP4)
+## Blackwell Study: Emma (`2× RTX 5070 Ti`, Antec C8, Dual-GPU Split & Single-GPU NVFP4)
 
-Hardware:
+Hardware & Chassis:
+- **Case:** **Antec C8** with **2× 140mm positive-pressure bottom intake fans at 1 cm** feeding GPU 1 directly.
 - **GPU 0 (`01:00.0`):** `NVIDIA GeForce RTX 5070 Ti` — **PNY** (`0x143C196E`, VBIOS `98.03.58.00.23`, `PCIe Gen5 x8`, stock `300 W`, range `[250 W, 330 W]`).
-- **GPU 1 (`03:00.0`):** `NVIDIA GeForce RTX 5070 Ti` — **PNY** (`0x143D196E`, VBIOS `98.03.58.00.24`, `PCIe Gen5 x8`, stock `300 W`, range `[250 W, 330 W]`) — fed by **2× 140mm positive-pressure bottom fans at 1 cm distance** (`4–9 °C` cooler than GPU 0).
+- **GPU 1 (`03:00.0`):** `NVIDIA GeForce RTX 5070 Ti` — **PNY** (`0x143D196E`, VBIOS `98.03.58.00.24`, `PCIe Gen5 x8`, stock `300 W`, range `[250 W, 330 W]`) — `4–12 °C` cooler than GPU 0 thanks to the bottom 140mm intake.
 
 ### Dual-GPU Layer-Split (`--gpu 0,1 --gpu-mode split`, `96,850` prefill + `2,048` decode tokens)
 

@@ -180,6 +180,8 @@ Se hai **2× RTX 5080**, **2× RTX 5090**, **2× RTX 4090**, oppure **rig misti*
 1. Lancia uno sweep con `gpu_power_sweep.py` (solo `stdlib` + `nvidia-smi`, ripristina i limiti originali all'uscita).
 2. Apri una **[Issue "Submit Rig Benchmark"](../../issues/new?template=submit_rig_benchmark.md)** o una PR allegando `results/<tag>_report.json` + `results/<tag>_telemetry_1hz.csv` e due righe su case e ventole.
 
+> **AI Agents Welcome:** Non hai voglia di farlo a mano? Passa questo repo al tuo agente AI preferito e fagli lanciare `probe`, eseguire lo `sweep` e preparare Issue o PR con i risultati!
+
 Ogni test verificato verrà aggiunto alla tabella comparativa e alla formula normalizzata!
 
 ---

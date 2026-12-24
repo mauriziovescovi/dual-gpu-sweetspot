@@ -204,6 +204,8 @@ If you run **dual RTX 5080**, **dual RTX 5090**, **dual RTX 4090**, or **mixed-G
 1. Run a sweep with `gpu_power_sweep.py` (uses `stdlib` + `nvidia-smi`, restores your power limits on exit).
 2. Open a **[Submit Rig Benchmark](../../issues/new?template=submit_rig_benchmark.md)** issue or a PR with your `results/<tag>_report.json` + `results/<tag>_telemetry_1hz.csv` and a quick note on your case & fan layout.
 
+> **AI Agents Welcome:** Too lazy to run it manually? Point your favorite coding agent at this repo and let it run `probe`, execute a `sweep`, and open the Issue/PR with your results!
+
 Every verified submission gets added to the cross-architecture table and normalized formula.
 
 ---

@@ -76,13 +76,24 @@ Hardware:
 
 ---
 
-## Blackwell Study: Emma (`2× RTX 5070 Ti`, Single-GPU NVFP4 Workload)
+## Blackwell Study: Emma (`2× RTX 5070 Ti`, Dual-GPU Split & Single-GPU NVFP4)
 
 Hardware:
-- **GPU 0 (`01:00.0`):** `NVIDIA GeForce RTX 5070 Ti` — **PNY** (`0x143C196E`, VBIOS `98.03.58.00.23`, `PCIe x8`, stock `300 W`, range `[250 W, 330 W]`) — idle at `31–32 °C / 0%` fan.
-- **GPU 1 (`03:00.0`):** `NVIDIA GeForce RTX 5070 Ti` — **PNY** (`0x143D196E`, VBIOS `98.03.58.00.24`, `PCIe x8`, stock `300 W`, range `[250 W, 330 W]`) — fed by **2× 140mm positive-pressure bottom fans at 1 cm distance**.
+- **GPU 0 (`01:00.0`):** `NVIDIA GeForce RTX 5070 Ti` — **PNY** (`0x143C196E`, VBIOS `98.03.58.00.23`, `PCIe Gen5 x8`, stock `300 W`, range `[250 W, 330 W]`).
+- **GPU 1 (`03:00.0`):** `NVIDIA GeForce RTX 5070 Ti` — **PNY** (`0x143D196E`, VBIOS `98.03.58.00.24`, `PCIe Gen5 x8`, stock `300 W`, range `[250 W, 330 W]`) — fed by **2× 140mm positive-pressure bottom fans at 1 cm distance** (`4–9 °C` cooler than GPU 0).
 
-Tested on `Qwen4-35B-A3B Heretic GPTQ-NVFP4 (v0.7.0)` via Basalt (`96,851` prefill + `2,048` decode tokens, 1 Hz telemetry):
+### Dual-GPU Layer-Split (`--gpu 0,1 --gpu-mode split`, `96,850` prefill + `2,048` decode tokens)
+
+| Config (`GPU0/GPU1`) | Total Cap | Prefill (`tok/s`) | `% Ref` | Decode (`tok/s`) | GPU0 (`T / Fan`) | GPU1 (`T / Fan`) | `ΔT` |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `300W / 300W` (Stock) | 600 W | 19,911.0 | 100.0% | 253.1 | `56.0 °C / 0%` | `52.0 °C / 30%` | `-4.0 °C` |
+| `250W / 300W` (Asymmetric) | 550 W | 19,631.9 | 98.6% | 259.1 | `58.0 °C / 30%` | `53.0 °C / 31%` | `-5.0 °C` |
+| `275W / 275W` (Symmetric) | 550 W | 19,636.7 | 98.6% | 257.4 | `60.0 °C / 30%` | `54.0 °C / 31%` | `-6.0 °C` |
+| **`250W / 250W` (83% TDP)** | **500 W** | **19,185.8** | **96.4%** | **275.5** | **`61.0 °C / 30%`** | **`52.0 °C / 31%`** | **`-9.0 °C`** |
+
+*(Note: Both RTX 5070 Ti cards stay locked on their `30–31%` minimum fan floor across every configuration, with `250W/250W` saving `100 W` and delivering `96.4%` prefill + higher decode.)*
+
+### Single-GPU Sweep (`GPU 1` only, `96,851` prefill + `2,048` decode tokens)
 
 | GPU 1 Power Cap (`% TDP`) | Prefill (`tok/s`) | `% Ref` | Decode (`tok/s`) | GPU1 (`T / Fan`) | GPU0 (`T / Fan`) |
 |---|---:|---:|---:|---:|---:|

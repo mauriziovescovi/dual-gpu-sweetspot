@@ -48,6 +48,17 @@ Predictive prefill curves on `GPU0` (`PL1 = 300 W`):
 - **Linear (`280–320 W`):** `Prefill(PL0) ≈ 11.0 * PL0 + 4091 tok/s` (`< 0.12%` error)
 - **Logarithmic (`280–370 W`):** `Prefill(PL0) ≈ 2607 * ln(PL0) - 7491 tok/s` (`< 0.7%` error)
 
+### Sustained Continuous Load (`20` consecutive runs, `44.7K` prefill + `512` decode, IPMI chassis fans capped at `75%`)
+
+| Config (`GPU0/GPU1`) | Total Cap | Prefill (`tok/s`) | Decode (`tok/s`) | GPU0 Steady (`T / Fan`) | GPU1 Steady (`T / Fan`) | CPU / MB / NVMe (`°C`) |
+|---|---:|---:|---:|---:|---:|---|
+| `320W / 300W` (Short Sweet Spot) | 620 W | 7528.7 | 198.8 | `72.8 °C / 80.6%` | `72.7 °C / 78.0%` | `42.5` / `29–26` / `49.9–44.9` |
+| `270W / 270W` | 540 W | 6911.4 | 193.4 | `69.2 °C / 76.6%` | `71.9 °C / 77.6%` | `43.0` / `30–27` / `50.9–48.9` |
+| **`270W / 250W` (Sustained Cap)** | **520 W** | **6882.9** | **191.2** | **`69.2 °C / 76.8%`** | **`71.4 °C / 76.8%`** | **`43.5` / `30–28` / `50.9–50.9`** |
+| `250W / 250W` | 500 W | 6411.5 | 195.2 | `67.2 °C / 74.8%` | `70.8 °C / 76.2%` | `43.1` / `30–27` / `50.9–49.9` |
+
+*(Key finding: Under continuous sustained load with chassis fans capped at `75%`, **none** of the 4 profiles down to `250W/250W` stays below the `66 °C / 69%` VBIOS knee (`GPU 1` settles at `70.8–72.7 °C` even though CPU is `43 °C` and MB is `29–30 °C`). This proves the bottleneck is direct inter-GPU heat recirculation / GPU 0 backplate GDDR6X heating GPU 1 intake rather than ambient chassis air — requiring an airflow baffle/tunnel fan mod to stay below `66 °C` continuously.)*
+
 ---
 
 ## Rig B — Emma (`2× RTX 5070 Ti`, 32 GB VRAM, 600 W Stock TDP, Antec C8)

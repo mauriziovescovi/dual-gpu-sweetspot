@@ -1,0 +1,4 @@
+{"tag": "320_300", "cpu_k10_c": 42.5, "nvme_c": {"nvme0": 49.9, "nvme1": 44.9}, "ipmi": {"TEMP_CPU1": "38 degrees C", "TEMP_MB1": "29 degrees C", "TEMP_MB2": "26 degrees C", "TEMP_CARD_SIDE1": "46 degrees C"}}
+{"tag": "270_270", "cpu_k10_c": 43.0, "nvme_c": {"nvme0": 50.9, "nvme1": 48.9}, "ipmi": {"TEMP_CPU1": "39 degrees C", "TEMP_MB1": "30 degrees C", "TEMP_MB2": "27 degrees C", "TEMP_CARD_SIDE1": "48 degrees C"}}
+{"tag": "250_250", "cpu_k10_c": 43.1, "nvme_c": {"nvme0": 50.9, "nvme1": 49.9}, "ipmi": {"TEMP_CPU1": "38 degrees C", "TEMP_MB1": "30 degrees C", "TEMP_MB2": "27 degrees C", "TEMP_CARD_SIDE1": "48 degrees C"}}
+{"tag": "270_250", "cpu_k10_c": 43.5, "nvme_c": {"nvme0": 50.9, "nvme1": 50.9}, "ipmi": {"TEMP_CPU1": "39 degrees C", "TEMP_MB1": "30 degrees C", "TEMP_MB2": "28 degrees C", "TEMP_CARD_SIDE1": "49 degrees C"}}

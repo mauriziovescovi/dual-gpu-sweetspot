@@ -48,6 +48,17 @@ Formule predittive del prefill su `GPU0` (`PL1 = 300 W`):
 - **Lineare (`280–320 W`):** `Prefill(PL0) ≈ 11.0 * PL0 + 4091 tok/s` (errore `< 0.12%`)
 - **Logaritmica (`280–370 W`):** `Prefill(PL0) ≈ 2607 * ln(PL0) - 7491 tok/s` (errore `< 0.7%`)
 
+### Stress-Test Continuo a Regime (`20` run consecutivi, `44.7K` prefill + `512` decode, ventole case IPMI cappate al `75%`)
+
+| Config (`GPU0/GPU1`) | Cap Totale | Prefill (`tok/s`) | Decode (`tok/s`) | GPU0 Regime (`T / Fan`) | GPU1 Regime (`T / Fan`) | CPU / MB / NVMe (`°C`) |
+|---|---:|---:|---:|---:|---:|---|
+| `320W / 300W` (Sweet Spot Breve) | 620 W | 7528.7 | 198.8 | `72.8 °C / 80.6%` | `72.7 °C / 78.0%` | `42.5` / `29–26` / `49.9–44.9` |
+| `270W / 270W` | 540 W | 6911.4 | 193.4 | `69.2 °C / 76.6%` | `71.9 °C / 77.6%` | `43.0` / `30–27` / `50.9–48.9` |
+| **`270W / 250W` (Cap Continuo)** | **520 W** | **6882.9** | **191.2** | **`69.2 °C / 76.8%`** | **`71.4 °C / 76.8%`** | **`43.5` / `30–28` / `50.9–50.9`** |
+| `250W / 250W` | 500 W | 6411.5 | 195.2 | `67.2 °C / 74.8%` | `70.8 °C / 76.2%` | `43.1` / `30–27` / `50.9–49.9` |
+
+*(Risultato chiave: in carico continuo prolungato con ventole case cappate al `75%`, **nessuno** dei 4 profili fino a `250W/250W` mantiene entrambe le 3090 sotto la soglia VBIOS dei `66 °C / 69%` (`GPU 1` si stabilizza a `70.8–72.7 °C` pur con CPU a `43 °C` e MB a `29–30 °C`). Questo dimostra che il collo di bottiglia è il ricircolo diretto / backplate GDDR6X tra GPU 0 e GPU 1, non l'aria ambiente del case.)*
+
 ---
 
 ## Rig B — Emma (`2× RTX 5070 Ti`, 32 GB VRAM, 600 W TDP Stock, Antec C8)

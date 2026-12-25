@@ -220,6 +220,19 @@ python3 -m unittest -v tests/test_gpu_power_sweep.py
 
 ---
 
+## 3D-Printable Cooling Mods (`3d_mods/`)
+
+For tight dual-GPU air-cooled builds (like dual Gigabyte RTX 3090s with a 2–3 mm gap), parametric **OpenSCAD** models (print in **PETG/ASA/ABS**, no supports) are included in `3d_mods/`:
+
+- **[`3d_mods/gigabyte_3090_antisag_fan_mount.scad`](3d_mods/gigabyte_3090_antisag_fan_mount.scad)** — Compact vertical `120mm` tail-fan mount + `24mm` focused micro-baffle (`Ø114mm → 110×45mm`) that anchors directly to the GPU **M3 anti-sag holes** via 2 flat-printed slotted L-brackets ([diagram](3d_mods/tail_fan_diagram.svg)).
+- **[`3d_mods/gpu_120mm_duct.scad`](3d_mods/gpu_120mm_duct.scad)** — Parametric `120mm` side/front airflow duct (`85mm` lofted nozzle with internal straightening vane).
+
+<p align="center">
+  <img src="3d_mods/tail_fan_diagram.svg" alt="Side view of 120mm tail fan mounted on GPU anti-sag M3 holes" width="90%">
+</p>
+
+---
+
 ## Wanted: Community Rigs (`2× 5080`, `2× 5090`, `4090`, & Mixed Setups!)
 
 This is an open, experimental hardware lab — **we want your weirdest and wildest multi-GPU setups!**

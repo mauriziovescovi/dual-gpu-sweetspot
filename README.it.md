@@ -200,6 +200,7 @@ python3 -m unittest -v tests/test_gpu_power_sweep.py
 
 Per setup dual-GPU stretti raffreddati ad aria (es. doppia Gigabyte RTX 3090 con fessura di 2–3 mm), la cartella `3d_mods/` include modelli **OpenSCAD** parametrici (da stampare in **PETG/ASA/ABS**, senza supporti):
 
+- **[`3d_mods/gigabyte_3090_flat_tail_fan_bracket.scad`](3d_mods/gigabyte_3090_flat_tail_fan_bracket.scad)** — Staffa liscia minimalista da `4mm` per ventola `120mm` con alette M3 anti-sag integrate (niente imbuto, stampa in ~15 min).
 - **[`3d_mods/gigabyte_3090_antisag_fan_mount.scad`](3d_mods/gigabyte_3090_antisag_fan_mount.scad)** — Supporto compatto verticale da `120mm` in coda alle GPU + micro-convogliatore focalizzato da `24mm` (`Ø114mm → 110×45mm`) fissato direttamente ai **fori M3 anti-sag** tramite 2 staffe a L piatte ([schema](3d_mods/tail_fan_diagram.svg)).
 - **[`3d_mods/gpu_120mm_duct.scad`](3d_mods/gpu_120mm_duct.scad)** — Convogliatore parametrico `120mm` laterale/frontale (`85mm` con aletta raddrizzatrice interna).
 

@@ -224,6 +224,7 @@ python3 -m unittest -v tests/test_gpu_power_sweep.py
 
 For tight dual-GPU air-cooled builds (like dual Gigabyte RTX 3090s with a 2–3 mm gap), parametric **OpenSCAD** models (print in **PETG/ASA/ABS**, no supports) are included in `3d_mods/`:
 
+- **[`3d_mods/gigabyte_3090_flat_tail_fan_bracket.scad`](3d_mods/gigabyte_3090_flat_tail_fan_bracket.scad)** — Minimalist `4mm` flat `120mm` fan bracket with integrated M3 anti-sag tabs (no duct, ~15 min print).
 - **[`3d_mods/gigabyte_3090_antisag_fan_mount.scad`](3d_mods/gigabyte_3090_antisag_fan_mount.scad)** — Compact vertical `120mm` tail-fan mount + `24mm` focused micro-baffle (`Ø114mm → 110×45mm`) that anchors directly to the GPU **M3 anti-sag holes** via 2 flat-printed slotted L-brackets ([diagram](3d_mods/tail_fan_diagram.svg)).
 - **[`3d_mods/gpu_120mm_duct.scad`](3d_mods/gpu_120mm_duct.scad)** — Parametric `120mm` side/front airflow duct (`85mm` lofted nozzle with internal straightening vane).
 
